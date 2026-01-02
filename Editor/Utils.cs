@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using nadena.dev.ndmf.util;
@@ -252,7 +252,7 @@ namespace io.github.azukimochi
                 if (foldout.IsOpen)
                 {
                     DrawWebButton(Localization.S("link.document.changelog"), "https://azukimochi.github.io/LLC-Docs/docs/changelog");
-                    DrawWebButton("X|Twitter", "https://twitter.com/search?q=from%3Aazukimochi25%20%23LightLimitChanger&src=typed_query&f=live");
+                    DrawWebButton("X|Twitter", "https://twitter.com/search?q=%23VR_Light%20OR%20from%3Aazukimochi25%20%23LightLimitChanger&src=typed_query&f=live");
                 }
             }
         }

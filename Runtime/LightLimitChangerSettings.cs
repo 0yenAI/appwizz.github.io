@@ -1,11 +1,11 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using VRC.SDKBase;
 
 namespace io.github.azukimochi
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Modular Avatar/Light Limit Changer")]
+    [AddComponentMenu("Modular Avatar/VR-Light")]
     public sealed class LightLimitChangerSettings : MonoBehaviour, IEditorOnly, ISerializationCallbackReceiver
     {
         public LightLimitChangerParameters Parameters = new LightLimitChangerParameters();

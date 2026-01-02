@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using nadena.dev.modular_avatar.core;
 using UnityEditor;
@@ -9,8 +9,8 @@ namespace io.github.azukimochi
 {
     public static class LightLimitChanger
     {
-        public const string Title = "Light Limit Changer For MA";
-        private const string ContextMenuPath = "GameObject/Light Limit Changer/Setup";
+        public const string Title = "VR-Light";
+        private const string ContextMenuPath = "GameObject/VR-Light/Setup";
         private const int ContextMenuPriority = 49;
 
         [MenuItem(ContextMenuPath, true, ContextMenuPriority)]
@@ -27,7 +27,7 @@ namespace io.github.azukimochi
 
             if (target.TryGetComponentInChildren<LightLimitChangerSettings>(out _))
             {
-                EditorUtility.DisplayDialog("Light Limit Changer for MA Setup", string.Format(Localization.S("Window.info.error.already_setup"), target.name), "OK");
+                EditorUtility.DisplayDialog("VR-Light Setup", string.Format(Localization.S("Window.info.error.already_setup"), target.name), "OK");
                 return;
             }
 
@@ -39,7 +39,7 @@ namespace io.github.azukimochi
         [MenuItem("CONTEXT/LightLimitChangerSettings/Manual Bake (For Advanced User)")]
         public static void ManualBake(MenuCommand command)
         {
-            if (!(EditorUtility.SaveFilePanelInProject("Save", $"LightLimitChanger_{GUID.Generate()}", "asset", "") is string path))
+            if (!(EditorUtility.SaveFilePanelInProject("Save", $"VR-Light_{GUID.Generate()}", "asset", "") is string path))
                 return;
 
             var session = new Passes.Session();
@@ -58,9 +58,8 @@ namespace io.github.azukimochi
         {
             var prefabObj = LightLimitChangerPrefab.Object;
             var prefab = prefabObj != null ? PrefabUtility.InstantiatePrefab(prefabObj, parent) as GameObject : CreateNonPrefabLLC();
-            Undo.RegisterCreatedObjectUndo(prefab, "Apply LightLimitChanger");
+            Undo.RegisterCreatedObjectUndo(prefab, "Apply VR-Light");
 
-            // おおもとのプレハブからLLCを消す不届き者がいるかもしれない、、、
             if (prefab.GetComponent<LightLimitChangerSettings>() == null)
                 prefab.AddComponent<LightLimitChangerSettings>();
 
@@ -68,7 +67,7 @@ namespace io.github.azukimochi
 
             GameObject CreateNonPrefabLLC()
             {
-                var obj = new GameObject("Light Limit Changer", typeof(LightLimitChangerSettings), typeof(ModularAvatarMenuInstaller));
+                var obj = new GameObject("VR-Light", typeof(LightLimitChangerSettings), typeof(ModularAvatarMenuInstaller));
                 obj.transform.parent = parent;
                 return obj;
             }

@@ -1,4 +1,4 @@
-﻿using io.github.azukimochi;
+using io.github.azukimochi;
 using nadena.dev.ndmf;
 using UnityEngine;
 
@@ -8,9 +8,9 @@ namespace io.github.azukimochi
 {
     internal sealed class PluginDefinition : Plugin<PluginDefinition>
     {
-        public override string QualifiedName => "io.github.azukimochi.light-limit-changer";
+        public override string QualifiedName => "io.github.azukimochi.vr-light"; // Keep internal ID compatible if needed, but updated package name implies we can update this too if it matches package.json name. Using new package name.
         
-        public override string DisplayName => "LightLimitChanger";
+        public override string DisplayName => "VR-Light";
 
         private const string ModularAvatarQualifiedName = "nadena.dev.modular-avatar";
 

@@ -25,13 +25,37 @@ namespace io.github.azukimochi
                 if (parameters.AllowLocalLightControl)
                 {
                     var animator = context.AvatarRootObject.GetComponent<Animator>();
-                    var head = animator != null ? animator.GetBoneTransform(HumanBodyBones.Head) : null;
-                    if (head == null) head = context.AvatarRootObject.transform; // Fallback to root
+                    Transform targetBone = null;
+
+                    if (animator != null)
+                    {
+                        if (animator.isHuman)
+                        {
+                            targetBone = animator.GetBoneTransform(HumanBodyBones.Head) ??
+                                         animator.GetBoneTransform(HumanBodyBones.Neck) ??
+                                         animator.GetBoneTransform(HumanBodyBones.Chest) ??
+                                         animator.GetBoneTransform(HumanBodyBones.Spine) ??
+                                         animator.GetBoneTransform(HumanBodyBones.Hips);
+                        }
+                    }
+
+                    if (targetBone == null) 
+                        targetBone = context.AvatarRootObject.transform;
 
                     var lightObj = new GameObject("VR-Light Local").AddTo(cache);
-                    lightObj.transform.SetParent(head, false);
-                    // Slight offset forward and up to light up face
-                    lightObj.transform.localPosition = new Vector3(0, 0.1f, 0.2f); 
+                    lightObj.transform.SetParent(targetBone, false);
+                    
+                    // Adjust position based on bone type
+                    // If Head/Neck, offset slightly forward. If Root/Hips (fallback), move up.
+                    if (targetBone == context.AvatarRootObject.transform)
+                    {
+                        lightObj.transform.localPosition = new Vector3(0, 1.6f, 0.3f); // Approximate head height
+                    }
+                    else
+                    {
+                        // Slight offset forward and up to light up face
+                        lightObj.transform.localPosition = new Vector3(0, 0.1f, 0.2f); 
+                    }
                     
                     var light = lightObj.AddComponent<Light>();
                     light.type = LightType.Point;

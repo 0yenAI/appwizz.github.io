@@ -46,22 +46,20 @@ namespace io.github.azukimochi
                     lightObj.transform.SetParent(targetBone, false);
                     
                     // Adjust position based on bone type
-                    // If Head/Neck, offset slightly forward. If Root/Hips (fallback), move up.
                     if (targetBone == context.AvatarRootObject.transform)
                     {
-                        lightObj.transform.localPosition = new Vector3(0, 1.6f, 0.3f); // Approximate head height
+                        lightObj.transform.localPosition = new Vector3(0, 1.6f, 0.3f);
                     }
                     else
                     {
-                        // Slight offset forward and up to light up face
                         lightObj.transform.localPosition = new Vector3(0, 0.1f, 0.2f); 
                     }
                     
                     var light = lightObj.AddComponent<Light>();
                     light.type = LightType.Point;
                     light.range = 0.5f;
-                    light.intensity = 0; // Default off
-                    light.renderMode = LightRenderMode.ForcePixel; // Ensure it affects the face
+                    light.intensity = 0; 
+                    light.renderMode = LightRenderMode.ForcePixel; 
 
                     var lightPath = lightObj.AvatarRootPath();
 
@@ -69,11 +67,9 @@ namespace io.github.azukimochi
                     {
                         if (container.ControlType == LightLimitControlType.LocalLight)
                         {
-                            // Default: Intensity 0
                             container.Default.SetCurve(lightPath, typeof(Light), "m_Intensity", Utils.Animation.Constant(0));
-                            
-                            // Control: Intensity 0 -> 1.5 (Subjective brightness)
-                            container.Control.SetCurve(lightPath, typeof(Light), "m_Intensity", Utils.Animation.Linear(0, 1.5f));
+                            // Lowered max intensity from 1.5 to 1.0 based on user feedback
+                            container.Control.SetCurve(lightPath, typeof(Light), "m_Intensity", Utils.Animation.Linear(0, 1.0f));
                         }
                     }
                 }

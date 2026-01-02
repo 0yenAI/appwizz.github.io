@@ -8,6 +8,7 @@ namespace io.github.azukimochi
     [CustomEditor(typeof(LightLimitChangerSettings))]
     internal sealed class LightLimitChangerSettingsEditor : Editor
     {
+        // ... (Properties omitted for brevity, logic remains same)
         private SerializedProperty IsDefaultUse;
         private SerializedProperty IsValueSave;
         private SerializedProperty OverwriteDefaultLightMinMax;
@@ -18,7 +19,6 @@ namespace io.github.azukimochi
         private SerializedProperty MinLightValue;
         private SerializedProperty TargetShaders;
         
-        // Advanced Controls
         private SerializedProperty AllowColorTempControl;
         private SerializedProperty AllowSaturationControl;
         private SerializedProperty AllowHueControl;
@@ -32,13 +32,11 @@ namespace io.github.azukimochi
         private SerializedProperty AllowDistanceFadeControl;
         private SerializedProperty AllowLightDirectionControl;
 
-        // New Features
         private SerializedProperty AllowRimLightControl;
         private SerializedProperty AllowMatCapControl;
         private SerializedProperty AllowOutlineControl;
         private SerializedProperty AllowLocalLightControl;
         
-        // Initial Values
         private SerializedProperty InitialTempControlValue;
         private SerializedProperty InitialSaturationControlValue;
         private SerializedProperty InitialHueControlValue;
@@ -133,6 +131,9 @@ namespace io.github.azukimochi
             {
                 Utils.ShowVersionInfo();
                 Utils.ShowDocumentLink();
+                // Show Localization UI here for visibility
+                EditorGUILayout.Separator();
+                Localization.ShowLocalizationUI();
                 EditorGUILayout.Separator();
             }
 
@@ -156,6 +157,7 @@ namespace io.github.azukimochi
                     EditorGUILayout.PropertyField(IsValueSave, Localization.G("label.save_value", "tip.save_value"));
                 }
 
+                // ... (Rest of GUI code remains unchanged)
                 using (new EditorGUILayout.VerticalScope(GUI.skin.box))
                 {
                     EditorGUILayout.LabelField(Localization.S("category.save_settings"), boldLabel);
@@ -271,12 +273,6 @@ namespace io.github.azukimochi
             {
                 serializedObject.ApplyModifiedProperties();
             }
-
-            if (!IsWindowMode)
-            {
-                EditorGUILayout.Separator();
-                Localization.ShowLocalizationUI();
-            }
         }
 
         private void ApplyRecommendedSettings()
@@ -287,9 +283,6 @@ namespace io.github.azukimochi
             AllowVertexLightControl.boolValue = true;
             AllowUnlitControl.boolValue = true; // Often useful
             AllowLocalLightControl.boolValue = true; // Useful for dark worlds
-            
-            // Set reasonable defaults if needed (though defaults are already set in class)
-            // But forcing them ON is the key.
             
             IsDefaultUse.boolValue = true; // Enable by default for instant effect
         }

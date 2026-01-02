@@ -56,7 +56,6 @@ namespace io.github.azukimochi
         internal const string ParameterName_MatCap = "LightLimitMatCap";
         internal const string ParameterName_Outline = "LightLimitOutline";
         internal const string ParameterName_LocalLight = "LightLimitLocalLight";
-        // internal const string ParameterName_AFK = "IsAFK"; // Standard VRC Parameter
 
 
         private static Session GetSession(BuildContext context)
@@ -177,59 +176,59 @@ namespace io.github.azukimochi
                 if (parameters.AllowHueControl)
                 {
                     targetControl |= LightLimitControlType.Hue;
-                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Hue, Localization.S("label.hue"), "Hue", ParameterName_Hue, parameters.InitialHueControlValue, null, defaultAnimation));
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Hue, Localization.S("label.hue"), "Hue", ParameterName_Hue, parameters.InitialHueControlValue, Icons.Color, defaultAnimation)); // Reused Color Icon
                 }
                 if (parameters.AllowValueControl)
                 {
                     targetControl |= LightLimitControlType.Value;
-                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Value, Localization.S("label.value"), "Value", ParameterName_Brightness, parameters.InitialValueControlValue, null, defaultAnimation));
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Value, Localization.S("label.value"), "Value", ParameterName_Brightness, parameters.InitialValueControlValue, Icons.Light, defaultAnimation)); // Reused Light Icon
                 }
                 if (parameters.AllowGammaControl)
                 {
                     targetControl |= LightLimitControlType.Gamma;
-                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Gamma, Localization.S("label.gamma"), "Gamma", ParameterName_Gamma, parameters.InitialGammaControlValue, null, defaultAnimation));
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Gamma, Localization.S("label.gamma"), "Gamma", ParameterName_Gamma, parameters.InitialGammaControlValue, Icons.Light, defaultAnimation)); // Reused Light Icon
                 }
                 if (parameters.AllowShadowEnvControl)
                 {
                     targetControl |= LightLimitControlType.ShadowEnv;
-                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.ShadowEnv, Localization.S("label.shadow_env"), "ShadowEnv", ParameterName_ShadowEnv, parameters.InitialShadowEnvControlValue, null, defaultAnimation));
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.ShadowEnv, Localization.S("label.shadow_env"), "ShadowEnv", ParameterName_ShadowEnv, parameters.InitialShadowEnvControlValue, Icons.Light_Min, defaultAnimation)); // Reused Light_Min Icon
                 }
                 if (parameters.AllowVertexLightControl)
                 {
                     targetControl |= LightLimitControlType.VertexLight;
-                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.VertexLight, Localization.S("label.vertex_light"), "VertexLight", ParameterName_VertexLight, parameters.InitialVertexLightControlValue, null, defaultAnimation));
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.VertexLight, Localization.S("label.vertex_light"), "VertexLight", ParameterName_VertexLight, parameters.InitialVertexLightControlValue, Icons.Light, defaultAnimation)); // Reused Light Icon
                 }
                 if (parameters.AllowDistanceFadeControl)
                 {
                     targetControl |= LightLimitControlType.DistanceFade;
-                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.DistanceFade, Localization.S("label.distance_fade"), "DistanceFade", ParameterName_DistanceFade, parameters.InitialDistanceFadeControlValue, null, defaultAnimation));
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.DistanceFade, Localization.S("label.distance_fade"), "DistanceFade", ParameterName_DistanceFade, parameters.InitialDistanceFadeControlValue, Icons.Unlit, defaultAnimation)); // Reused Unlit Icon (Transparancy-ish)
                 }
                 if (parameters.AllowLightDirectionControl)
                 {
                     targetControl |= LightLimitControlType.LightDirection;
-                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.LightDirection, Localization.S("label.light_direction"), "LightDirection", ParameterName_LightDirection, parameters.InitialLightDirectionControlValue, null, defaultAnimation));
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.LightDirection, Localization.S("label.light_direction"), "LightDirection", ParameterName_LightDirection, parameters.InitialLightDirectionControlValue, Icons.Settings, defaultAnimation)); // Use Settings Icon as generic
                 }
 
                 // New Features Registration
                 if (parameters.AllowRimLightControl)
                 {
                     targetControl |= LightLimitControlType.RimLight;
-                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.RimLight, Localization.S("label.rim_light"), "RimLight", ParameterName_RimLight, parameters.InitialRimLightControlValue, null, defaultAnimation));
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.RimLight, Localization.S("label.rim_light"), "RimLight", ParameterName_RimLight, parameters.InitialRimLightControlValue, Icons.Emission, defaultAnimation)); // Reused Emission Icon
                 }
                 if (parameters.AllowMatCapControl)
                 {
                     targetControl |= LightLimitControlType.MatCap;
-                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.MatCap, Localization.S("label.matcap"), "MatCap", ParameterName_MatCap, parameters.InitialMatCapControlValue, null, defaultAnimation));
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.MatCap, Localization.S("label.matcap"), "MatCap", ParameterName_MatCap, parameters.InitialMatCapControlValue, Icons.Color, defaultAnimation)); // Reused Color Icon
                 }
                 if (parameters.AllowOutlineControl)
                 {
                     targetControl |= LightLimitControlType.Outline;
-                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Outline, Localization.S("label.outline"), "Outline", ParameterName_Outline, parameters.InitialOutlineControlValue, null, defaultAnimation));
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Outline, Localization.S("label.outline"), "Outline", ParameterName_Outline, parameters.InitialOutlineControlValue, Icons.Settings, defaultAnimation)); // Use Settings Icon
                 }
                 if (parameters.AllowLocalLightControl)
                 {
                     targetControl |= LightLimitControlType.LocalLight;
-                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.LocalLight, Localization.S("label.local_light"), "LocalLight", ParameterName_LocalLight, parameters.InitialLocalLightControlValue, null, defaultAnimation));
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.LocalLight, Localization.S("label.local_light"), "LocalLight", ParameterName_LocalLight, parameters.InitialLocalLightControlValue, Icons.Light, defaultAnimation)); // Reused Light Icon
                 }
 
 

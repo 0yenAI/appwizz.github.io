@@ -46,7 +46,6 @@ namespace io.github.azukimochi
             if (parameters.AllowEmissionControl)
                 yield return Parameter<float>(Passes.ParameterName_Emission);
 
-            // New Parameters
             if (parameters.AllowHueControl)
                 yield return Parameter<float>(Passes.ParameterName_Hue);
             if (parameters.AllowValueControl)
@@ -61,6 +60,16 @@ namespace io.github.azukimochi
                 yield return Parameter<float>(Passes.ParameterName_DistanceFade);
             if (parameters.AllowLightDirectionControl)
                 yield return Parameter<float>(Passes.ParameterName_LightDirection);
+
+            // New Features
+            if (parameters.AllowRimLightControl)
+                yield return Parameter<float>(Passes.ParameterName_RimLight);
+            if (parameters.AllowMatCapControl)
+                yield return Parameter<float>(Passes.ParameterName_MatCap);
+            if (parameters.AllowOutlineControl)
+                yield return Parameter<float>(Passes.ParameterName_Outline);
+            if (parameters.AllowLocalLightControl)
+                yield return Parameter<float>(Passes.ParameterName_LocalLight);
         }
 
         private ProvidedParameter Parameter<T>(string name, bool sync = true, ParameterNamespace @namespace = ParameterNamespace.Animator) 

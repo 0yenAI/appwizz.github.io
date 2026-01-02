@@ -44,12 +44,19 @@ namespace io.github.azukimochi
         
         // New Parameters
         internal const string ParameterName_Hue = "LightLimitHue";
-        internal const string ParameterName_Brightness = "LightLimitBrightness"; // Value
+        internal const string ParameterName_Brightness = "LightLimitBrightness";
         internal const string ParameterName_Gamma = "LightLimitGamma";
         internal const string ParameterName_ShadowEnv = "LightLimitShadowEnv";
         internal const string ParameterName_VertexLight = "LightLimitVertexLight";
         internal const string ParameterName_DistanceFade = "LightLimitDistFade";
         internal const string ParameterName_LightDirection = "LightLimitDir";
+        
+        // New Feature Parameters
+        internal const string ParameterName_RimLight = "LightLimitRim";
+        internal const string ParameterName_MatCap = "LightLimitMatCap";
+        internal const string ParameterName_Outline = "LightLimitOutline";
+        internal const string ParameterName_LocalLight = "LightLimitLocalLight";
+        // internal const string ParameterName_AFK = "IsAFK"; // Standard VRC Parameter
 
 
         private static Session GetSession(BuildContext context)
@@ -167,7 +174,6 @@ namespace io.github.azukimochi
                     controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Emission, Localization.S("ExpressionMenu.emission"), "Emission", ParameterName_Emission, 1.0f, Icons.Emission, defaultAnimation));
                 }
 
-                // New Controls
                 if (parameters.AllowHueControl)
                 {
                     targetControl |= LightLimitControlType.Hue;
@@ -202,6 +208,28 @@ namespace io.github.azukimochi
                 {
                     targetControl |= LightLimitControlType.LightDirection;
                     controls.Add(ControlAnimationContainer.Create(LightLimitControlType.LightDirection, Localization.S("label.light_direction"), "LightDirection", ParameterName_LightDirection, parameters.InitialLightDirectionControlValue, null, defaultAnimation));
+                }
+
+                // New Features Registration
+                if (parameters.AllowRimLightControl)
+                {
+                    targetControl |= LightLimitControlType.RimLight;
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.RimLight, Localization.S("label.rim_light"), "RimLight", ParameterName_RimLight, parameters.InitialRimLightControlValue, null, defaultAnimation));
+                }
+                if (parameters.AllowMatCapControl)
+                {
+                    targetControl |= LightLimitControlType.MatCap;
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.MatCap, Localization.S("label.matcap"), "MatCap", ParameterName_MatCap, parameters.InitialMatCapControlValue, null, defaultAnimation));
+                }
+                if (parameters.AllowOutlineControl)
+                {
+                    targetControl |= LightLimitControlType.Outline;
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Outline, Localization.S("label.outline"), "Outline", ParameterName_Outline, parameters.InitialOutlineControlValue, null, defaultAnimation));
+                }
+                if (parameters.AllowLocalLightControl)
+                {
+                    targetControl |= LightLimitControlType.LocalLight;
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.LocalLight, Localization.S("label.local_light"), "LocalLight", ParameterName_LocalLight, parameters.InitialLocalLightControlValue, null, defaultAnimation));
                 }
 
 

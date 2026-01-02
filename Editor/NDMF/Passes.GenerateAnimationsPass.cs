@@ -14,12 +14,45 @@ namespace io.github.azukimochi
     {
         internal sealed class GenerateAnimationsPass : LightLimitChangerBasePass<GenerateAnimationsPass>
         {
-            protected override void Execute(BuildContext context, Session session, LightLimitChangerObjectCache cache) => Run(session, cache);
+            protected override void Execute(BuildContext context, Session session, LightLimitChangerObjectCache cache) => Run(context, session, cache);
 
-            internal static void Run(Session session, LightLimitChangerObjectCache cache)
+            internal static void Run(BuildContext context, Session session, LightLimitChangerObjectCache cache)
             {
                 ReadOnlySpan<ControlAnimationContainer> animationContainers = session.Controls;
                 var parameters = session.Parameters;
+
+                // Local Light Generation Logic
+                if (parameters.AllowLocalLightControl)
+                {
+                    var animator = context.AvatarRootObject.GetComponent<Animator>();
+                    var head = animator != null ? animator.GetBoneTransform(HumanBodyBones.Head) : null;
+                    if (head == null) head = context.AvatarRootObject.transform; // Fallback to root
+
+                    var lightObj = new GameObject("VR-Light Local").AddTo(cache);
+                    lightObj.transform.SetParent(head, false);
+                    // Slight offset forward and up to light up face
+                    lightObj.transform.localPosition = new Vector3(0, 0.1f, 0.2f); 
+                    
+                    var light = lightObj.AddComponent<Light>();
+                    light.type = LightType.Point;
+                    light.range = 0.5f;
+                    light.intensity = 0; // Default off
+                    light.renderMode = LightRenderMode.ForcePixel; // Ensure it affects the face
+
+                    var lightPath = lightObj.AvatarRootPath();
+
+                    foreach (ref readonly var container in animationContainers)
+                    {
+                        if (container.ControlType == LightLimitControlType.LocalLight)
+                        {
+                            // Default: Intensity 0
+                            container.Default.SetCurve(lightPath, typeof(Light), "m_Intensity", Utils.Animation.Constant(0));
+                            
+                            // Control: Intensity 0 -> 1.5 (Subjective brightness)
+                            container.Control.SetCurve(lightPath, typeof(Light), "m_Intensity", Utils.Animation.Linear(0, 1.5f));
+                        }
+                    }
+                }
 
                 foreach (var renderer in session.TargetRenderers)
                 {
@@ -50,7 +83,6 @@ namespace io.github.azukimochi
                             x.TryGetMonochromeValue(mat, out defaultMonochromeLighting, out defaultMonochromeAdditiveLighting))
                         {
                             // OverwriteDefaultLightMinMax disabled.
-                            // Now we get defaultMinLight and defaultMaxLight from first material slot.
                         }
                         else
                         {

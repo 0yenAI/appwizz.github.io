@@ -35,7 +35,7 @@ namespace io.github.azukimochi
         public bool AllowUnlitControl = false;
         public bool AllowEmissionControl = false;
 
-        // New Controls
+        // Advanced Controls
         public bool AllowHueControl = false;
         public bool AllowValueControl = false;
         public bool AllowGammaControl = false;
@@ -43,6 +43,13 @@ namespace io.github.azukimochi
         public bool AllowVertexLightControl = false;
         public bool AllowDistanceFadeControl = false;
         public bool AllowLightDirectionControl = false;
+
+        // New Feature Controls
+        public bool AllowRimLightControl = false;
+        public bool AllowMatCapControl = false;
+        public bool AllowOutlineControl = false;
+        public bool AllowLocalLightControl = false;
+        public bool AllowAFKControl = false; // AFK Darken Mode
 
         public bool AddResetButton = false;
         
@@ -84,10 +91,21 @@ namespace io.github.azukimochi
 
         [Range(0,1)]
         public float InitialLightDirectionControlValue = 0.5f;
+
+        [Range(0,1)]
+        public float InitialRimLightControlValue = 0.5f;
+
+        [Range(0,1)]
+        public float InitialMatCapControlValue = 0.5f;
+
+        [Range(0,1)]
+        public float InitialOutlineControlValue = 0.5f;
+
+        [Range(0,1)]
+        public float InitialLocalLightControlValue = 0.0f;
         
         public bool IsSeparateLightControl = false;
 
-        // Changed default to true to prevent menu overflow with new parameters
         public bool IsGroupingAdditionalControls = true;
     }
 }

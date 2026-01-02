@@ -17,6 +17,8 @@ namespace io.github.azukimochi
         private SerializedProperty MaxLightValue;
         private SerializedProperty MinLightValue;
         private SerializedProperty TargetShaders;
+        
+        // Advanced Controls
         private SerializedProperty AllowColorTempControl;
         private SerializedProperty AllowSaturationControl;
         private SerializedProperty AllowHueControl;
@@ -29,7 +31,14 @@ namespace io.github.azukimochi
         private SerializedProperty AllowVertexLightControl;
         private SerializedProperty AllowDistanceFadeControl;
         private SerializedProperty AllowLightDirectionControl;
+
+        // New Features
+        private SerializedProperty AllowRimLightControl;
+        private SerializedProperty AllowMatCapControl;
+        private SerializedProperty AllowOutlineControl;
+        private SerializedProperty AllowLocalLightControl;
         
+        // Initial Values
         private SerializedProperty InitialTempControlValue;
         private SerializedProperty InitialSaturationControlValue;
         private SerializedProperty InitialHueControlValue;
@@ -41,6 +50,11 @@ namespace io.github.azukimochi
         private SerializedProperty InitialVertexLightControlValue;
         private SerializedProperty InitialDistanceFadeControlValue;
         private SerializedProperty InitialLightDirectionControlValue;
+        
+        private SerializedProperty InitialRimLightControlValue;
+        private SerializedProperty InitialMatCapControlValue;
+        private SerializedProperty InitialOutlineControlValue;
+        private SerializedProperty InitialLocalLightControlValue;
 
         private SerializedProperty AddResetButton;
         private SerializedProperty IsGroupingAdditionalControls;
@@ -81,6 +95,11 @@ namespace io.github.azukimochi
             AllowVertexLightControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowVertexLightControl));
             AllowDistanceFadeControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowDistanceFadeControl));
             AllowLightDirectionControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowLightDirectionControl));
+            
+            AllowRimLightControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowRimLightControl));
+            AllowMatCapControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowMatCapControl));
+            AllowOutlineControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowOutlineControl));
+            AllowLocalLightControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowLocalLightControl));
 
             InitialTempControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialTempControlValue));
             InitialSaturationControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialSaturationControlValue));
@@ -93,6 +112,11 @@ namespace io.github.azukimochi
             InitialVertexLightControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialVertexLightControlValue));
             InitialDistanceFadeControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialDistanceFadeControlValue));
             InitialLightDirectionControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialLightDirectionControlValue));
+            
+            InitialRimLightControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialRimLightControlValue));
+            InitialMatCapControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialMatCapControlValue));
+            InitialOutlineControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialOutlineControlValue));
+            InitialLocalLightControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialLocalLightControlValue));
 
             AddResetButton = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AddResetButton));
             IsSeparateLightControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.IsSeparateLightControl));
@@ -192,6 +216,13 @@ namespace io.github.azukimochi
                     EditorGUILayout.PropertyField(AllowLightDirectionControl, Localization.G("label.light_direction"));
                     
                     EditorGUILayout.Space(5);
+                    EditorGUILayout.LabelField(Localization.S("New Features"), boldLabel);
+                    EditorGUILayout.PropertyField(AllowRimLightControl, Localization.G("label.rim_light"));
+                    EditorGUILayout.PropertyField(AllowMatCapControl, Localization.G("label.matcap"));
+                    EditorGUILayout.PropertyField(AllowOutlineControl, Localization.G("label.outline"));
+                    EditorGUILayout.PropertyField(AllowLocalLightControl, Localization.G("label.local_light"));
+
+                    EditorGUILayout.Space(5);
                     EditorGUILayout.PropertyField(AddResetButton, Localization.G("label.allow_reset"));
                     EditorGUILayout.PropertyField(IsGroupingAdditionalControls, Localization.G("label.grouping_additional_controls"));
                 }
@@ -210,6 +241,11 @@ namespace io.github.azukimochi
                     DrawInitialValueField(Localization.G("label.vertex_light"), InitialVertexLightControlValue, AllowVertexLightControl);
                     DrawInitialValueField(Localization.G("label.distance_fade"), InitialDistanceFadeControlValue, AllowDistanceFadeControl);
                     DrawInitialValueField(Localization.G("label.light_direction"), InitialLightDirectionControlValue, AllowLightDirectionControl);
+                    
+                    DrawInitialValueField(Localization.G("label.rim_light"), InitialRimLightControlValue, AllowRimLightControl);
+                    DrawInitialValueField(Localization.G("label.matcap"), InitialMatCapControlValue, AllowMatCapControl);
+                    DrawInitialValueField(Localization.G("label.outline"), InitialOutlineControlValue, AllowOutlineControl);
+                    DrawInitialValueField(Localization.G("label.local_light"), InitialLocalLightControlValue, AllowLocalLightControl);
                 }
             }
 

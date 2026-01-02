@@ -170,18 +170,18 @@ namespace io.github.azukimochi
                 "label.document", new [] { "Documentation", "説明書", "說明書", "文档", "도움말" }
             },
 
-            // New Localization Keys
+            // New Localization Keys (Updated with proper translations)
             { "label.hue", new [] { "Hue", "色相", "色相", "色相", "색상" } },
             { "label.value", new [] { "Value/Brightness", "明度", "明度", "明度", "명도" } },
             { "label.gamma", new [] { "Gamma", "ガンマ", "伽馬", "伽马", "감마" } },
-            { "label.shadow_env", new [] { "Shadow Env Strength", "影環境強度", "影環境強度", "影环境强度", "그림자 환경 강도" } },
-            { "label.vertex_light", new [] { "Vertex Light Strength", "頂点ライト強度", "頂點光強度", "顶点光强度", "정점 라이트 강도" } },
+            { "label.shadow_env", new [] { "Shadow Env Strength", "影環境強度", "陰影環境強度", "阴影环境强度", "그림자 환경 강도" } },
+            { "label.vertex_light", new [] { "Vertex Light Strength", "頂点ライト強度", "頂點光強度", "顶点光强度", "버텍스 라이트 강도" } },
             { "label.distance_fade", new [] { "Distance Fade", "距離フェード", "距離淡出", "距离淡出", "거리 페이드" } },
             { "label.light_direction", new [] { "Light Direction", "光源の向き", "光源方向", "光源方向", "광원 방향" } },
             
-            // New Feature Keys
+            // New Feature Keys (Updated with proper translations)
             { "label.rim_light", new [] { "Rim Light Strength", "リムライト強度", "邊緣光強度", "边缘光强度", "림 라이트 강도" } },
-            { "label.matcap", new [] { "MatCap Strength", "MatCap強度", "MatCap強度", "MatCap强度", "MatCap 강도" } },
+            { "label.matcap", new [] { "MatCap Strength", "MatCap強度", "MatCap 強度", "MatCap 强度", "MatCap 강도" } },
             { "label.outline", new [] { "Outline Width", "輪郭線の太さ", "輪廓線寬度", "轮廓线宽度", "외곽선 두께" } },
             { "label.local_light", new [] { "Local Light Intensity", "ローカルライト強度", "自身光源強度", "自身光源强度", "로컬 라이트 강도" } },
 
@@ -220,25 +220,137 @@ namespace io.github.azukimochi
             
             ///////////////////////////////////////////////////////
             // ヒント tip
-            // (Skipping tip.* to save space, but keeping key integrity)
             { "tip.select_avatar", new [] { "Select the avatar to generate animations for", "アニメーションを生成するアバターをセットしてください", "選擇要為其生成動畫的 Avatar", "选择要为其生成动画的 Avatar", "애니메이션을 생성할 아바타를 선택해 주세요" } },
             { "tip.use_default", new [] { "Use the light animation in the initial state", "初期状態でライトのアニメーションを使用します", "在預設狀態下使用亮度動畫", "在初始状态下开启亮度控制", "초기 상태에서 조명 애니메이션을 사용합니다" } },
             { "tip.save_value", new [] { "Keep brightness changes in the avatar", "明るさの変更をアバターに保持したままにします", "保持 Avatar 的亮度變化", "保持 Avatar 的亮度设置", "아바타의 밝기 설정을 유지합니다" } },
-            // ... (Other tips are assumed present or not critical for functionality demo)
+            { "tip.override_min_max", new [] { "Override default avatar brightness with the lower and upper limit parameters below", "デフォルトのアバターの明るさを下限上限設定パラメータで上書きします", "使用此組件的上下限設定覆蓋 Avatar 原本的亮度上下限", "使用此组件的亮度上下限设置覆盖 Avatar 原本材质的亮度上下限", "아바타의 기본 최소/최대 밝기 설정을 설정한 값으로 덮어씁니다" } },
+            { "tip.light_max", new [] { "Brightness upper limit setting", "明るさの上限設定です", "亮度的上限設定", "亮度的上限设置", "밝기의 최대값을 설정합니다" } },
+            { "tip.light_min", new [] { "Brightness lower limit setting", "明るさの下限設定です", "亮度的下限設定", "亮度的下限设置", "밝기의 최소값을 설정합니다" } },
+            { "tip.light_default", new [] { "Initial brightness setting", "初期の明るさ設定", "預設的亮度設定", "预设的亮度设置", "초기 밝기값 설정" } },
+            { "tip.target_shader", new [] { "Selects which shader(s) to control", "制御するシェーダーを選択できます", "選擇要控制哪個或哪些著色器", "选择要控制哪些着色器", "제어할 셰이더를 선택할 수 있습니다" } },
+            { "tip.allow_color_tmp", new [] { "Enables color temperature adjustment functionality", "色温度の調節機能を有効化することができます", "啟用色溫調整功能", "启用色温调整功能", "색온도 조정 기능을 활성화할 수 있습니다" } },
+            { "tip.allow_saturation", new [] { "Enables saturation adjustment functionality", "彩度の調整機能を有効化することができます", "啟用飽和度調整功能", "启用饱和度调整功能", "채도 조정 기능을 활성화할 수 있습니다" } },
+            { "tip.allow_monochrome", new [] { "Enables monochrome adjustment functionality", "ライトのモノクロ化の調整機能を有効化することができます", "啟用單色化調整功能", "启用单色化调整功能", "조명의 흑백화(Monochrome) 조정 기능을 활성화할 수 있습니다" } },
+            { "tip.allow_unlit", new [] { "Enables Unlit adjustment functionality (lilToon Only)", "Unlit の調整機能を有効化することができます (lilToon Only)", "啟用 Unlit 調整功能（僅 lilToon）", "启用 Unlit 调整功能（仅 lilToon）", "Unlit 조정 기능을 할성화할 수 있습니다 (lilToon 전용)" } },
+            { "tip.allow_emission", new [] { "Enables Emission adjustment functionality (lilToon Only)", "エミッションの調整機能を有効化することができます (lilToon Only)", "啟用自發光調整功能（僅 Liltoon）", "启用自发光调整功能（仅 Liltoon）", "발광(Emission) 조정 기능을 활성화할 수 있습니다 (lilToon 전용)" } },
+            { "tip.allow_reset", new [] { "Adds a reset button to return parameters to selected values", "パラメータを設定値に戻すリセットボタンを追加します", "新增一個重置按鈕以回到預設值", "添加一个重置按钮用于重置设置为预设值", "파라미터를 설정값으로 되돌리는 초기화 버튼을 추가합니다" } },
+            { "tip.allow_override_poiyomi", new[] { "Automatically set animation flags at build time", "ビルド時に自動的にアニメーションフラグをセットします", "在建置時自動設定動畫標誌", "构建时自动设置 AnimationFlag", "빌드 시 자동으로 애니메이션 플래그를 설정합니다" } },
+            { "tip.allow_editor_only", new [] { "Exclude objects marked with EditorOnly tag from animations", "EditorOnlyタグに設定されているオブジェクトをアニメーションから除外します", "從動畫中排除標記為 EditorOnly 的對象", "从动画中排除标记为 EditorOnly 的对象", "태그가 EditorOnly로 설정되어 있는 오브젝트를 애니메이션에서 제외합니다" } },
+            { "tip.allow_gen_playmode", new [] { "Automatically generate animations at build/play mode", "ビルド・実行時にアニメーションを自動生成します", "在播放模式或建置時自動生成動畫", "在构建或播放模式时自动生成动画", "빌드 및 PlayMode 진입 시 애니메이션을 자동으로 생성합니다" } },
             
             ///////////////////////////////////////////////////////
             // NDMF
             {
-                "NDMF.info.useColorTemporSaturation", new[] { "Color temperature and/or saturation controls are enabled...", "色温度または彩度の変更が有効になっています...", "...", "...", "..." }
+                "NDMF.info.useColorTemporSaturation", new[]
+                {
+                "Color temperature and/or saturation controls are enabled.\n\nThis feature non-destructively modifies materials and textures at runtime, which may cause unexpected bugs and increase texture memory consumption. 
+If material colors appear abnormal, please disable these controls and file a bug report.",
+                "色温度または彩度の変更が有効になっています。
+
+この機能は実行時に非破壊でマテリアル・テクスチャを変更するため、潜在的なバグやテクスチャメモリが増加する可能性があります。
+マテリアルの色がおかしくなった場合にはこの機能を使用せず、作者に報告をお願いします。",
+                "已啟用色溫或飽和度控制功能。
+
+此功能在運行時會以非破壞性方式修改材質和貼圖，這可能會導致潛在的錯誤和增加貼圖記憶體消耗。
+如果材質顏色顯示異常，請不要使用這些功能並向作者報告。",
+                "已启用色温或饱和度控制功能。
+
+此功能会在运行时以非破坏性方式修改材质和纹理，这可能会导致不可预知的错误并增加纹理显存消耗。
+如果材质颜色显示异常，请不要使用这些功能并向作者报告错误。",
+                "색온도 또는 채도 변경이 활성화되어 있습니다.
+
+이 기능은 실행 시 비파괴로 머티리얼 텍스처를 변경하기 때문에 잠재적인 버그가 발생할 수 있으며, 텍스처 메모리가 증가할 수 있습니다.
+머티리얼 색이 이상해졌다면 이 기능을 사용하지 말고, 제작자에게 버그 리포트를 부탁드립니다."
+                }
+            },
+            
+            {
+                "NDMF.hint.useColorTemporSaturation", new[]
+                {
+                    "In the case of lilToon, you can reduce the increase in texture memory by baking the texture in advance.
+You can also significantly reduce the increase in texture memory by atlasing using TexTransTool.",
+                    "lilToonの場合は、事前にテクスチャの焼き込みを行うことで、テクスチャメモリの増加を低減することができます。
+また、TexTransToolを用いてアトラス化を行うことでも、テクスチャメモリの増加を大幅に低減することができます。",
+                    "對於lilToon來說，可以透過提前燒錄紋理來減少紋理記憶體的增加。
+另外，透過使用TexTransTool進行圖集，可以顯著減少紋理記憶體的增加。 ",
+                    "对于lilToon来说，可以通过提前烧录纹理来减少纹理内存的增加。
+另外，通过使用TexTransTool进行图集，可以显着减少纹理内存的增加。",
+                    "lilToon의 경우, 사전에 텍스처를 구워 텍스처 메모리가 증가하는 것을 줄일 수 있습니다.
+또한 TexTransTool을 사용하여 아틀라스화를 수행하면 텍스처 메모리의 증가를 크게 줄일 수 있습니다."
+                }
+            },
+
+            {
+                // `{0}` is replaced by the number of items detected
+                "NDMF.info.mixedShader", new[]
+                {
+                "Excluded or unsupported shaders are used within {0} objects.
+This may cause unrelated properties to be modified by the animation.",
+                "{0}個のオブジェクト（レンダラー）内で除外されている、または対応していないシェーダーが使用されています。
+これにより、アニメーションによって関係のないプロパティが変更されてしまう可能性があります。", 
+                "{0} 物件（渲染器）中使用了排除或不支援的著色器。
+這可能會導致動畫更改不相關的屬性。",
+                "{0} 对象（渲染器）中使用了排除或不受支持的着色器。
+这可能会导致动画更改不相关的属性。",
+                "{0}개의 객체(렌더러) 내에서 제외되거나 해당되지 않는 셰이더가 사용되고 있습니다.
+이로 인해 애니메이션이 연관되지 않은 속성을 변경할 가능성이 있습니다."
+                }
+            },
+            
+            {
+                "NDMF.info.poiyomi_old_version", new[]
+                {
+                    "Poiyomi Shader version 7.3 is detected.
+Please update to the latest version of Poiyomi Shader.",
+                    "Poiyomi Shader のバージョン 7.3 が検出されました。
+Poiyomi Shaderの最新版へのアップデートをお願いします",
+                    "檢測到 Poiyomi Shader 7.3 版本。
+請使用最新版的 Poiyomi Shader。",
+                    "检测到 Poiyomi Shader 7.3。
+请使用最新版的 Poiyomi Shader。",
+                    "Poiyomi Shader의 버전이 7.3으로 확인되었습니다.
+최신 버전의 Poiyomi Shader로 업데이트 해야 기능을 정상적으로 사용하실 수 있습니다."
+                }
             },
             {
-                "NDMF.hint.useColorTemporSaturation", new[] { "In the case of lilToon...", "lilToonの場合は...", "...", "...", "..." }
+                "NDMF.info.non_generated", new []
+                {
+                    "The menu was not generated because there was no animation target.
+Please check your settings if this is not what you intended.",
+                    "アニメーションの生成対象が存在しなかったため、メニューを生成しませんでした。
+これが意図したものでない場合には、設定を確認してください。",
+                    "選單未生成，因為沒有要動畫的目標。
+如果您不是有意的，請檢查您的設定。",
+                    "菜单未生成，因为没有动画目标。
+如果您不是有意的，请检查您的设置。",
+                    "애니메이션을 생성할 대상이 존재하지 않아 메뉴를 생성하지 않았습니다.
+만약 의도한 상황이 아닌 경우, 설정을 확인해 주세요."
+                }
             },
             {
-                "NDMF.info.non_generated", new [] { "The menu was not generated...", "アニメーションの生成対象が存在しなかったため...", "...", "...", "..." }
-            },
-            {
-                "NDMF.hint.non_generated", new [] { "Only lilToon shaders are supported...", "サポートシェーダーはlilToonシェーダーのみです...", "...", "...", "..." }
+                "NDMF.hint.non_generated", new []
+                {
+                    "Only lilToon shaders are supported.
+If you use any other shader, animations will not be generated.
+
+If you are building for Quest, Quest shaders are not supported, so it is normal for this error to appear.",
+                    "サポートシェーダーはlilToonシェーダーのみです。
+これ以外のシェーダーを使用している場合には、アニメーションが生成されません。
+
+Quest向けのビルドの場合、Questシェーダーはサポートされていないので、このエラーがでることは正常です。",
+                    "唯一支援的著色器是 lilToon 著色器。
+如果您使用任何其他著色器，則不會產生動畫。
+
+為 Quest 建置時，此錯誤是正常的，因為不支援 Quest 著色器。",
+                    "唯一支持的着色器是 lilToon 着色器。
+如果您使用任何其他着色器，则不会生成动画。
+
+为 Quest 构建时，此错误是正常的，因为不支持 Quest 着色器。",
+                    "lilToon 셰이더만 지원됩니다。
+다른 셰이더를 사용하는 경우 애니메이션이 생성되지 않습니다。
+
+Quest용 빌드의 경우 Quest 셰이더가 지원되지 않으므로 이 오류가 발생하는 것이 정상입니다."
+                }
             },
             
             /////////////////////////////////////////////////

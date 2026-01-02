@@ -170,18 +170,21 @@ namespace io.github.azukimochi
                 "label.document", new [] { "Documentation", "説明書", "說明書", "文档", "도움말" }
             },
             
-            { "label.apply_recommended", new [] { "Apply Recommended Settings", "おすすめ設定を適用", "套用推薦設定", "应用推荐设置", "추천 설정 적용" } }, // NEW
+            { "label.apply_recommended", new [] { "Apply Recommended Settings", "おすすめ設定を適用", "套用推薦設定", "应用推荐设置", "추천 설정 적용" } },
 
-            // New Localization Keys
+            // New Localization Keys (Updated with proper translations)
             { "label.hue", new [] { "Hue", "色相", "色相", "色相", "색상" } },
             { "label.value", new [] { "Value/Brightness", "明度", "明度", "明度", "명도" } },
             { "label.gamma", new [] { "Gamma", "ガンマ", "伽馬", "伽马", "감마" } },
-            { "label.shadow_env", new [] { "Shadow Env Strength", "影環境強度", "陰影環境強度", "阴影环境强度", "그림자 환경 강도" } },
-            { "label.vertex_light", new [] { "Vertex Light Strength", "頂点ライト強度", "頂點光強度", "顶点光强度", "버텍스 라이트 강도" } },
-            { "label.distance_fade", new [] { "Distance Fade", "距離フェード", "距離淡出", "距离淡出", "거리 페이드" } },
+            
+            // Renamed for better UX
+            { "label.shadow_env", new [] { "Shadow Env Strength", "影の濃さ (Shadow Env)", "陰影環境強度", "阴影环境强度", "그림자 환경 강도" } },
+            { "label.vertex_light", new [] { "Vertex Light Strength", "ワールドの光 (Vertex Light)", "頂點光強度", "顶点光强度", "버텍스 라이트 강도" } },
+            { "label.distance_fade", new [] { "Distance Fade", "距離フェード (Fade)", "距離淡出", "距离淡出", "거리 페이드" } },
+            
             { "label.light_direction", new [] { "Light Direction", "光源の向き", "光源方向", "光源方向", "광원 방향" } },
             
-            // New Feature Keys
+            // New Feature Keys (Updated with proper translations)
             { "label.rim_light", new [] { "Rim Light Strength", "リムライト強度", "邊緣光強度", "边缘光强度", "림 라이트 강도" } },
             { "label.matcap", new [] { "MatCap Strength", "MatCap強度", "MatCap 強度", "MatCap 强度", "MatCap 강도" } },
             { "label.outline", new [] { "Outline Width", "輪郭線の太さ", "輪廓線寬度", "轮廓线宽度", "외곽선 두께" } },
@@ -190,7 +193,8 @@ namespace io.github.azukimochi
             ///////////////////////////////////////////////////////
             // 情報　info
             {
-                "info.shader_must_select" , new [] { "Target shader must be selected", "対象シェーダーを選択してください", "必須選擇目標 Shader", "必须选择目标 Shader", "대상 셰이더를 선택해 주세요" }
+                "info.shader_must_select" ,
+                new [] { "Target shader must be selected", "対象シェーダーを選択してください", "必須選擇目標 Shader", "必须选择目标 Shader", "대상 셰이더를 선택해 주세요" }
             },
             {
                 "info.generate", new [] { "Generate", "生成", "生成", "生成", "생성" }
@@ -225,7 +229,7 @@ namespace io.github.azukimochi
             { "tip.select_avatar", new [] { "Select the avatar to generate animations for", "アニメーションを生成するアバターをセットしてください", "選擇要為其生成動畫的 Avatar", "选择要为其生成动画的 Avatar", "애니메이션을 생성할 아바타를 선택해 주세요" } },
             { "tip.use_default", new [] { "Use the light animation in the initial state", "初期状態でライトのアニメーションを使用します", "在預設狀態下使用亮度動畫", "在初始状态下开启亮度控制", "초기 상태에서 조명 애니메이션을 사용합니다" } },
             { "tip.save_value", new [] { "Keep brightness changes in the avatar", "明るさの変更をアバターに保持したままにします", "保持 Avatar 的亮度變化", "保持 Avatar 的亮度設置", "아바타의 밝기 설정을 유지합니다" } },
-            { "tip.override_min_max", new [] { "Overwrite default avatar brightness with the lower and upper limit parameters below", "デフォルトのアバターの明るさを下限上限設定パラメータで上書きします", "使用此組件的上下限設定覆蓋 Avatar 原本的亮度上下限", "使用此组件的亮度上下限设置覆盖 Avatar 原本材质的亮度上下限", "아바타의 기본 최소/최대 밝기 설정을 설정한 값으로 덮어씁니다" } },
+            { "tip.override_min_max", new [] { "Overwrite default avatar brightness with the lower and upper limit parameters below", "デフォルトのアバターの明るさを下限上限設定パラメータで上書きします", "使用此組件的上下限設定覆蓋 Avatar 原本的亮度上下限", "使用此组件的亮度上下限设置覆盖 Avatar 原本材质的亮度上下限", "아바타の基本最小/최대 밝기 설정을 설정한 값으로 덮어씁니다" } },
             { "tip.light_max", new [] { "Brightness upper limit setting", "明るさの上限設定です", "亮度的上限設定", "亮度的上限设置", "밝기의 최대값을 설정합니다" } },
             { "tip.light_min", new [] { "Brightness lower limit setting", "明るさの下限設定です", "亮度的下限設定", "亮度的下限设置", "밝기의 최소값을 설정합니다" } },
             { "tip.light_default", new [] { "Initial brightness setting", "初期の明るさ設定", "預設的亮度設定", "预设的亮度设置", "초기 밝기값 설정" } },
@@ -286,8 +290,7 @@ You can also significantly reduce the increase in texture memory by atlasing usi
                 // `{0}` is replaced by the number of items detected
                 "NDMF.info.mixedShader", new[]
                 {
-                "Excluded or unsupported shaders are used within {0} objects.
-This may cause unrelated properties to be modified by the animation.",
+                "Excluded or unsupported shaders are used within {0} objects.\nThis may cause unrelated properties to be modified by the animation.",
                 "{0}個のオブジェクト（レンダラー）内で除外されている、または対応していないシェーダーが使用されています。
 これにより、アニメーションによって関係のないプロパティが変更されてしまう可能性があります。", 
                 "{0} 物件（渲染器）中使用了排除或不支援的著色器。

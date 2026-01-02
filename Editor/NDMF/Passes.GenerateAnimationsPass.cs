@@ -48,16 +48,17 @@ namespace io.github.azukimochi
                     // Adjust position based on bone type
                     if (targetBone == context.AvatarRootObject.transform)
                     {
-                        lightObj.transform.localPosition = new Vector3(0, 1.6f, 0.3f);
+                        lightObj.transform.localPosition = new Vector3(0, 1.6f, 0.5f);
                     }
                     else
                     {
-                        lightObj.transform.localPosition = new Vector3(0, 0.1f, 0.2f); 
+                        // Moved further away to reduce specular highlights (oil-skin effect)
+                        lightObj.transform.localPosition = new Vector3(0, 0.1f, 0.4f); 
                     }
                     
                     var light = lightObj.AddComponent<Light>();
                     light.type = LightType.Point;
-                    light.range = 0.5f;
+                    light.range = 0.8f; // Increased range for softer falloff
                     light.intensity = 0; 
                     light.renderMode = LightRenderMode.ForcePixel; 
 
@@ -68,7 +69,6 @@ namespace io.github.azukimochi
                         if (container.ControlType == LightLimitControlType.LocalLight)
                         {
                             container.Default.SetCurve(lightPath, typeof(Light), "m_Intensity", Utils.Animation.Constant(0));
-                            // Lowered max intensity from 1.5 to 1.0 based on user feedback
                             container.Control.SetCurve(lightPath, typeof(Light), "m_Intensity", Utils.Animation.Linear(0, 1.0f));
                         }
                     }

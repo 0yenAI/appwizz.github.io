@@ -27,12 +27,10 @@ namespace io.github.azukimochi
         MatCap = 1 << 16,
         Outline = 1 << 17,
         LocalLight = 1 << 18,
-        // AFK is special, handled separately in logic, no specific ControlType needed for per-material animation, 
-        // but if we want to toggle it via menu... maybe just a bool in settings is enough.
-        // Actually AFK logic usually overrides other settings.
 
+        // Modified: Removed LightDirection from AdditionalControls so it appears in Main Menu by default
         AdditionalControls = Saturation | Unlit | ColorTemperature | Monochrome | Emission 
-                           | Hue | Value | Gamma | ShadowEnv | VertexLight | DistanceFade | LightDirection
+                           | Hue | Value | Gamma | ShadowEnv | VertexLight | DistanceFade 
                            | RimLight | MatCap | Outline | LocalLight,
     }
 }

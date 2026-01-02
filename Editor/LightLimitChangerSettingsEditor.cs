@@ -145,6 +145,12 @@ namespace io.github.azukimochi
                 {
                     EditorGUILayout.LabelField(Localization.S("label.category.general_settings"), boldLabel);
                     EditorGUILayout.Space(5);
+                    
+                    if (GUILayout.Button(Localization.S("label.apply_recommended")))
+                    {
+                        ApplyRecommendedSettings();
+                    }
+                    EditorGUILayout.Space(5);
             
                     EditorGUILayout.PropertyField(IsDefaultUse, Localization.G("label.use_default", "tip.use_default"));
                     EditorGUILayout.PropertyField(IsValueSave, Localization.G("label.save_value", "tip.save_value"));
@@ -271,6 +277,21 @@ namespace io.github.azukimochi
                 EditorGUILayout.Separator();
                 Localization.ShowLocalizationUI();
             }
+        }
+
+        private void ApplyRecommendedSettings()
+        {
+            AllowColorTempControl.boolValue = true;
+            AllowLightDirectionControl.boolValue = true;
+            AllowShadowEnvControl.boolValue = true;
+            AllowVertexLightControl.boolValue = true;
+            AllowUnlitControl.boolValue = true; // Often useful
+            AllowLocalLightControl.boolValue = true; // Useful for dark worlds
+            
+            // Set reasonable defaults if needed (though defaults are already set in class)
+            // But forcing them ON is the key.
+            
+            IsDefaultUse.boolValue = true; // Enable by default for instant effect
         }
 
         private void DrawInitialValueField(GUIContent label, SerializedProperty property, SerializedProperty allowProperty)

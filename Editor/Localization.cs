@@ -169,8 +169,10 @@ namespace io.github.azukimochi
             {
                 "label.document", new [] { "Documentation", "説明書", "說明書", "文档", "도움말" }
             },
+            
+            { "label.apply_recommended", new [] { "Apply Recommended Settings", "おすすめ設定を適用", "套用推薦設定", "应用推荐设置", "추천 설정 적용" } }, // NEW
 
-            // New Localization Keys (Updated with proper translations)
+            // New Localization Keys
             { "label.hue", new [] { "Hue", "色相", "色相", "色相", "색상" } },
             { "label.value", new [] { "Value/Brightness", "明度", "明度", "明度", "명도" } },
             { "label.gamma", new [] { "Gamma", "ガンマ", "伽馬", "伽马", "감마" } },
@@ -179,7 +181,7 @@ namespace io.github.azukimochi
             { "label.distance_fade", new [] { "Distance Fade", "距離フェード", "距離淡出", "距离淡出", "거리 페이드" } },
             { "label.light_direction", new [] { "Light Direction", "光源の向き", "光源方向", "光源方向", "광원 방향" } },
             
-            // New Feature Keys (Updated with proper translations)
+            // New Feature Keys
             { "label.rim_light", new [] { "Rim Light Strength", "リムライト強度", "邊緣光強度", "边缘光强度", "림 라이트 강도" } },
             { "label.matcap", new [] { "MatCap Strength", "MatCap強度", "MatCap 強度", "MatCap 强度", "MatCap 강도" } },
             { "label.outline", new [] { "Outline Width", "輪郭線の太さ", "輪廓線寬度", "轮廓线宽度", "외곽선 두께" } },
@@ -222,17 +224,17 @@ namespace io.github.azukimochi
             // ヒント tip
             { "tip.select_avatar", new [] { "Select the avatar to generate animations for", "アニメーションを生成するアバターをセットしてください", "選擇要為其生成動畫的 Avatar", "选择要为其生成动画的 Avatar", "애니메이션을 생성할 아바타를 선택해 주세요" } },
             { "tip.use_default", new [] { "Use the light animation in the initial state", "初期状態でライトのアニメーションを使用します", "在預設狀態下使用亮度動畫", "在初始状态下开启亮度控制", "초기 상태에서 조명 애니메이션을 사용합니다" } },
-            { "tip.save_value", new [] { "Keep brightness changes in the avatar", "明るさの変更をアバターに保持したままにします", "保持 Avatar 的亮度變化", "保持 Avatar 的亮度设置", "아바타의 밝기 설정을 유지합니다" } },
-            { "tip.override_min_max", new [] { "Override default avatar brightness with the lower and upper limit parameters below", "デフォルトのアバターの明るさを下限上限設定パラメータで上書きします", "使用此組件的上下限設定覆蓋 Avatar 原本的亮度上下限", "使用此组件的亮度上下限设置覆盖 Avatar 原本材质的亮度上下限", "아바타의 기본 최소/최대 밝기 설정을 설정한 값으로 덮어씁니다" } },
+            { "tip.save_value", new [] { "Keep brightness changes in the avatar", "明るさの変更をアバターに保持したままにします", "保持 Avatar 的亮度變化", "保持 Avatar 的亮度設置", "아바타의 밝기 설정을 유지합니다" } },
+            { "tip.override_min_max", new [] { "Overwrite default avatar brightness with the lower and upper limit parameters below", "デフォルトのアバターの明るさを下限上限設定パラメータで上書きします", "使用此組件的上下限設定覆蓋 Avatar 原本的亮度上下限", "使用此组件的亮度上下限设置覆盖 Avatar 原本材质的亮度上下限", "아바타의 기본 최소/최대 밝기 설정을 설정한 값으로 덮어씁니다" } },
             { "tip.light_max", new [] { "Brightness upper limit setting", "明るさの上限設定です", "亮度的上限設定", "亮度的上限设置", "밝기의 최대값을 설정합니다" } },
             { "tip.light_min", new [] { "Brightness lower limit setting", "明るさの下限設定です", "亮度的下限設定", "亮度的下限设置", "밝기의 최소값을 설정합니다" } },
             { "tip.light_default", new [] { "Initial brightness setting", "初期の明るさ設定", "預設的亮度設定", "预设的亮度设置", "초기 밝기값 설정" } },
             { "tip.target_shader", new [] { "Selects which shader(s) to control", "制御するシェーダーを選択できます", "選擇要控制哪個或哪些著色器", "选择要控制哪些着色器", "제어할 셰이더를 선택할 수 있습니다" } },
             { "tip.allow_color_tmp", new [] { "Enables color temperature adjustment functionality", "色温度の調節機能を有効化することができます", "啟用色溫調整功能", "启用色温调整功能", "색온도 조정 기능을 활성화할 수 있습니다" } },
             { "tip.allow_saturation", new [] { "Enables saturation adjustment functionality", "彩度の調整機能を有効化することができます", "啟用飽和度調整功能", "启用饱和度调整功能", "채도 조정 기능을 활성화할 수 있습니다" } },
-            { "tip.allow_monochrome", new [] { "Enables monochrome adjustment functionality", "ライトのモノクロ化の調整機能を有効化することができます", "啟用單色化調整功能", "启用单色化调整功能", "조명의 흑백화(Monochrome) 조정 기능을 활성화할 수 있습니다" } },
-            { "tip.allow_unlit", new [] { "Enables Unlit adjustment functionality (lilToon Only)", "Unlit の調整機能を有効化することができます (lilToon Only)", "啟用 Unlit 調整功能（僅 lilToon）", "启用 Unlit 调整功能（仅 lilToon）", "Unlit 조정 기능을 할성화할 수 있습니다 (lilToon 전용)" } },
-            { "tip.allow_emission", new [] { "Enables Emission adjustment functionality (lilToon Only)", "エミッションの調整機能を有効化することができます (lilToon Only)", "啟用自發光調整功能（僅 Liltoon）", "启用自发光调整功能（仅 Liltoon）", "발광(Emission) 조정 기능을 활성화할 수 있습니다 (lilToon 전용)" } },
+            { "tip.allow_monochrome", new [] { "Enables monochrome adjustment functionality", "ライトのモノクロ化の調整機能を有効化することができます", "啟用單色化調整功能", "启用单色化調整功能", "조명의 흑백화(Monochrome) 조정 기능을 활성화할 수 있습니다" } },
+            { "tip.allow_unlit", new [] { "Enables Unlit adjustment functionality (lilToon Only)", "Unlit の調整機能を有効化することができます(lilToon Only)", "啟用 Unlit 調整功能（僅 lilToon）", "启用 Unlit 调整功能（仅 lilToon）", "Unlit 조정 기능을 할성화할 수 있습니다 (lilToon 전용)" } },
+            { "tip.allow_emission", new [] { "Enables Emission adjustment functionality (lilToon Only)", "エミッションの調整機能を有効化することができます (lilToon Only)", "啟用自發光調整功能（僅 Liltoon）", "启用自发光調整功能（仅 Liltoon）", "발광(Emission) 조정 기능을 활성화할 수 있습니다 (lilToon 전용)" } },
             { "tip.allow_reset", new [] { "Adds a reset button to return parameters to selected values", "パラメータを設定値に戻すリセットボタンを追加します", "新增一個重置按鈕以回到預設值", "添加一个重置按钮用于重置设置为预设值", "파라미터를 설정값으로 되돌리는 초기화 버튼을 추가합니다" } },
             { "tip.allow_override_poiyomi", new[] { "Automatically set animation flags at build time", "ビルド時に自動的にアニメーションフラグをセットします", "在建置時自動設定動畫標誌", "构建时自动设置 AnimationFlag", "빌드 시 자동으로 애니메이션 플래그를 설정합니다" } },
             { "tip.allow_editor_only", new [] { "Exclude objects marked with EditorOnly tag from animations", "EditorOnlyタグに設定されているオブジェクトをアニメーションから除外します", "從動畫中排除標記為 EditorOnly 的對象", "从动画中排除标记为 EditorOnly 的对象", "태그가 EditorOnly로 설정되어 있는 오브젝트를 애니메이션에서 제외합니다" } },
@@ -248,7 +250,7 @@ If material colors appear abnormal, please disable these controls and file a bug
                 "色温度または彩度の変更が有効になっています。
 
 この機能は実行時に非破壊でマテリアル・テクスチャを変更するため、潜在的なバグやテクスチャメモリが増加する可能性があります。
-マテリアルの色がおかしくなった場合にはこの機能を使用せず、作者に報告をお願いします。",
+マテリアルの色がおかしくなった場合にはこの機能を使用せず、作者に報告をお願いします.",
                 "已啟用色溫或飽和度控制功能。
 
 此功能在運行時會以非破壞性方式修改材質和貼圖，這可能會導致潛在的錯誤和增加貼圖記憶體消耗。
@@ -361,7 +363,7 @@ Quest용 빌드의 경우 Quest 셰이더가 지원되지 않으므로 이 오�
             { "ExpressionMenu.color_temp", new [] { "Color Temp", "色温度", "色溫", "色温", "색온도" } },
             { "ExpressionMenu.saturation", new [] { "Saturation", "彩度", "飽和度", "饱和度", "채도" } },
             { "ExpressionMenu.unlit", new [] { "Unlit", "Unlit", "Unlit", "Unlit", "Unlit" } },
-            { "ExpressionMenu.monochrome", new [] { "Monochrome", "モノクロ化", "單色化", "单色化", "흑백화" } },
+            { "ExpressionMenu.monochrome", new [] { "Monochrome", "モノクロ化", "單色化", "單色化", "흑백화" } },
             { "ExpressionMenu.monochrome_additive", new [] { "Monochrome Additive", "モノクロの加算", "Monochrome Additive", "Monochrome Additive", "흑백화 가산" } },
             { "ExpressionMenu.emission", new [] { "Emission", "エミッション", "自發光", "自发光", "발광" } },
             { "ExpressionMenu.Enable", new [] { "Enable", "有効", "啟用", "启用", "활성화" } },

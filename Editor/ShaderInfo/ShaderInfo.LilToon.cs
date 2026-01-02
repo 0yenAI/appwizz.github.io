@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using UnityEngine;
 
@@ -26,6 +26,12 @@ namespace io.github.azukimochi
             public const string _MonochromeLighting = "_MonochromeLighting";
             public const string _EmissionBlend = "_EmissionBlend";
             public const string _Emission2ndBlend = "_Emission2ndBlend";
+            
+            // New Properties
+            public const string _ShadowEnvStrength = "_ShadowEnvStrength";
+            public const string _VertexLightStrength = "_VertexLightStrength";
+            public const string _DistanceFade = "_DistanceFade";
+            public const string _LightDirectionOverride = "_LightDirectionOverride";
 
             private static class PropertyIDs
             {
@@ -55,6 +61,10 @@ namespace io.github.azukimochi
                 public static readonly Vector4 MainTexHSVG = new Vector4(0, 1, 1, 1);
                 public static readonly float MainGradationStrength = 0;
                 public static readonly float MonochromeLighting = 0;
+                public static readonly float ShadowEnvStrength = 0;
+                public static readonly float VertexLightStrength = 1;
+                // Default Light Direction (0, 0, 0, 0) means disable override in lilToon
+                public static readonly Vector4 LightDirectionOverride = new Vector4(0, 0, 0, 0); 
             }
 
             public override bool TryNormalizeMaterial(Material material, LightLimitChangerObjectCache cache)
@@ -169,10 +179,8 @@ namespace io.github.azukimochi
                 if (shader.name.Contains("lilToon", StringComparison.OrdinalIgnoreCase))
                     return true;
 
-                // カスタムシェーダーの名前にlilToonが入ってない時のことを考慮して、パラメーターが含まれるかどうかをチェックする
                 if (_propertyIDsArrayCache == null)
                 {
-                    // 横着
                     _propertyIDsArrayCache = typeof(PropertyIDs).GetFields().Select(x => (int)x.GetValue(null)).ToArray();
                 }
                 return _propertyIDsArrayCache.Intersect(shader.EnumeratePropertyNameIDs()).Count() == _propertyIDsArrayCache.Length;
@@ -196,15 +204,21 @@ namespace io.github.azukimochi
                     container.Control.SetParameterAnimation(parameters, _LightMaxLimit, parameters.MinLightValue, parameters.MaxLightValue);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.Saturation) && !skipOptions.Contains("lilSaturation", StringComparer.OrdinalIgnoreCase))
+                // HSV Control
+                if (container.ControlType.HasFlag(LightLimitControlType.Hue | LightLimitControlType.Saturation | LightLimitControlType.Value | LightLimitControlType.Gamma))
                 {
                     container.Default.SetParameterAnimation(parameters, _MainTexHSVG, DefaultParameters.MainTexHSVG);
-
-                    container.Control.SetParameterAnimation(parameters, $"{_MainTexHSVG}.x", 1, 1);
-                    container.Control.SetParameterAnimation(parameters, $"{_MainTexHSVG}.y", 0, 2);
-                    container.Control.SetParameterAnimation(parameters, $"{_MainTexHSVG}.z", 1, 1);
-                    container.Control.SetParameterAnimation(parameters, $"{_MainTexHSVG}.w", 1, 1);
+                    
+                    if (container.ControlType.HasFlag(LightLimitControlType.Hue))
+                        container.Control.SetParameterAnimation(parameters, $"{_MainTexHSVG}.x", 0, 1); // Hue 0-1
+                    if (container.ControlType.HasFlag(LightLimitControlType.Saturation))
+                        container.Control.SetParameterAnimation(parameters, $"{_MainTexHSVG}.y", 0, 2); // Saturation 0-2
+                    if (container.ControlType.HasFlag(LightLimitControlType.Value))
+                        container.Control.SetParameterAnimation(parameters, $"{_MainTexHSVG}.z", 0, 2); // Value 0-2
+                    if (container.ControlType.HasFlag(LightLimitControlType.Gamma))
+                        container.Control.SetParameterAnimation(parameters, $"{_MainTexHSVG}.w", 0, 2); // Gamma 0-2
                 }
+
                 if (container.ControlType.HasFlag(LightLimitControlType.Monochrome) && !skipOptions.Contains("lilMonochrome", StringComparer.OrdinalIgnoreCase))
                 {
                     container.Default.SetParameterAnimation(parameters, _MonochromeLighting, parameters.DefaultMonochromeLightingValue);
@@ -245,6 +259,55 @@ namespace io.github.azukimochi
                         container.Default.SetParameterAnimation(parameters, _Color3rd, DefaultParameters.Color3rd);
                         container.Control.SetColorTempertureAnimation(parameters, _Color3rd);
                     }
+                }
+
+                // New Controls Implementation
+                if (container.ControlType.HasFlag(LightLimitControlType.ShadowEnv))
+                {
+                    container.Default.SetParameterAnimation(parameters, _ShadowEnvStrength, 0);
+                    container.Control.SetParameterAnimation(parameters, _ShadowEnvStrength, 0, 1);
+                }
+
+                if (container.ControlType.HasFlag(LightLimitControlType.VertexLight))
+                {
+                    container.Default.SetParameterAnimation(parameters, _VertexLightStrength, 1);
+                    container.Control.SetParameterAnimation(parameters, _VertexLightStrength, 0, 1);
+                }
+
+                if (container.ControlType.HasFlag(LightLimitControlType.DistanceFade))
+                {
+                    container.Default.SetParameterAnimation(parameters, _DistanceFade, 0);
+                    container.Control.SetParameterAnimation(parameters, _DistanceFade, 0, 1); // 0(None) -> 1(Max)
+                }
+
+                if (container.ControlType.HasFlag(LightLimitControlType.LightDirection))
+                {
+                    // Rotate Light Direction around Y axis (Horizontal rotation)
+                    // _LightDirectionOverride.x = sin(t * 2PI)
+                    // _LightDirectionOverride.z = cos(t * 2PI)
+                    // _LightDirectionOverride.w = 1 (Enable override)
+                    
+                    container.Default.SetParameterAnimation(parameters, _LightDirectionOverride, DefaultParameters.LightDirectionOverride);
+
+                    // Create rotation curves
+                    var curveX = new AnimationCurve();
+                    var curveZ = new AnimationCurve();
+                    var curveW = new AnimationCurve(); // Override Flag
+                    
+                    int steps = 16;
+                    for (int i = 0; i <= steps; i++)
+                    {
+                        float t = (float)i / steps;
+                        float angle = t * Mathf.PI * 2.0f;
+                        curveX.AddKey(new Keyframe(t, Mathf.Sin(angle)));
+                        curveZ.AddKey(new Keyframe(t, Mathf.Cos(angle)));
+                        curveW.AddKey(new Keyframe(t, 1.0f)); // Always Enable
+                    }
+
+                    container.Control.SetParameterAnimation(parameters, $"{_LightDirectionOverride}.x", curveX);
+                    container.Control.SetParameterAnimation(parameters, $"{_LightDirectionOverride}.y", 0); // Y = 0 (Horizontal)
+                    container.Control.SetParameterAnimation(parameters, $"{_LightDirectionOverride}.z", curveZ);
+                    container.Control.SetParameterAnimation(parameters, $"{_LightDirectionOverride}.w", curveW);
                 }
             }
 

@@ -1,4 +1,4 @@
-﻿using nadena.dev.ndmf.util;
+using nadena.dev.ndmf.util;
 using UnityEditor;
 using UnityEngine;
 
@@ -19,13 +19,29 @@ namespace io.github.azukimochi
         private SerializedProperty TargetShaders;
         private SerializedProperty AllowColorTempControl;
         private SerializedProperty AllowSaturationControl;
+        private SerializedProperty AllowHueControl;
+        private SerializedProperty AllowValueControl;
+        private SerializedProperty AllowGammaControl;
         private SerializedProperty AllowMonochromeControl;
         private SerializedProperty AllowUnlitControl;
         private SerializedProperty AllowEmissionControl;
+        private SerializedProperty AllowShadowEnvControl;
+        private SerializedProperty AllowVertexLightControl;
+        private SerializedProperty AllowDistanceFadeControl;
+        private SerializedProperty AllowLightDirectionControl;
+        
         private SerializedProperty InitialTempControlValue;
         private SerializedProperty InitialSaturationControlValue;
+        private SerializedProperty InitialHueControlValue;
+        private SerializedProperty InitialValueControlValue;
+        private SerializedProperty InitialGammaControlValue;
         private SerializedProperty InitialMonochromeControlValue;
         private SerializedProperty InitialUnlitControlValue;
+        private SerializedProperty InitialShadowEnvControlValue;
+        private SerializedProperty InitialVertexLightControlValue;
+        private SerializedProperty InitialDistanceFadeControlValue;
+        private SerializedProperty InitialLightDirectionControlValue;
+
         private SerializedProperty AddResetButton;
         private SerializedProperty IsGroupingAdditionalControls;
         private SerializedProperty IsSeparateLightControl;
@@ -52,15 +68,32 @@ namespace io.github.azukimochi
             MaxLightValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.MaxLightValue));
             MinLightValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.MinLightValue));
             TargetShaders = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.TargetShaders));
+            
             AllowColorTempControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowColorTempControl));
             AllowSaturationControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowSaturationControl));
+            AllowHueControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowHueControl));
+            AllowValueControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowValueControl));
+            AllowGammaControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowGammaControl));
             AllowMonochromeControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowMonochromeControl));
             AllowUnlitControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowUnlitControl));
             AllowEmissionControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowEmissionControl));
+            AllowShadowEnvControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowShadowEnvControl));
+            AllowVertexLightControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowVertexLightControl));
+            AllowDistanceFadeControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowDistanceFadeControl));
+            AllowLightDirectionControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AllowLightDirectionControl));
+
             InitialTempControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialTempControlValue));
             InitialSaturationControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialSaturationControlValue));
+            InitialHueControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialHueControlValue));
+            InitialValueControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialValueControlValue));
+            InitialGammaControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialGammaControlValue));
             InitialMonochromeControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialMonochromeControlValue));
             InitialUnlitControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialUnlitControlValue));
+            InitialShadowEnvControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialShadowEnvControlValue));
+            InitialVertexLightControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialVertexLightControlValue));
+            InitialDistanceFadeControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialDistanceFadeControlValue));
+            InitialLightDirectionControlValue = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.InitialLightDirectionControlValue));
+
             AddResetButton = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.AddResetButton));
             IsSeparateLightControl = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.IsSeparateLightControl));
             IsGroupingAdditionalControls = parameters.FindPropertyRelative(nameof(LightLimitChangerParameters.IsGroupingAdditionalControls));
@@ -70,7 +103,6 @@ namespace io.github.azukimochi
 
         public override void OnInspectorGUI()
         {
-            //new custom Editor styles include bold and large labels
             GUIStyle boldLabel = new GUIStyle(EditorStyles.label) { fontStyle = FontStyle.Bold, fontSize = 15};
             
             if (!IsWindowMode)
@@ -118,11 +150,6 @@ namespace io.github.azukimochi
                     }
                     
                     EditorGUI.EndDisabledGroup();
-
-                    if (PrefabUtility.IsPartOfAnyPrefab(target) == false)
-                    {
-                        EditorGUILayout.HelpBox("UnpackPrefabされているので保存できません", MessageType.Info);
-                    }
                 }
             }
             EditorGUILayout.Space(10);
@@ -150,60 +177,39 @@ namespace io.github.azukimochi
             {
                 using (new EditorGUILayout.VerticalScope())
                 {
-                    EditorGUILayout.Space(25);
-                    EditorGUILayout.PropertyField(AllowColorTempControl,
-                        Localization.G("label.allow_color_tmp", "tip.allow_color_tmp"));
-                    EditorGUILayout.PropertyField(AllowSaturationControl,
-                        Localization.G("label.allow_saturation", "tip.allow_saturation"));
-                    EditorGUILayout.PropertyField(AllowMonochromeControl,
-                        Localization.G("label.allow_monochrome", "tip.allow_monochrome"));
-                    EditorGUILayout.PropertyField(AllowUnlitControl,
-                        Localization.G("label.allow_unlit", "tip.allow_unlit"));
-                    EditorGUILayout.PropertyField(AllowEmissionControl,
-                        Localization.G("label.allow_emission", "tip.allow_emission"));
                     EditorGUILayout.Space(5);
-                    EditorGUILayout.PropertyField(AddResetButton, Localization.G("label.allow_reset", "tip.allow_reset"));
+                    EditorGUILayout.PropertyField(AllowColorTempControl, Localization.G("label.color_temp"));
+                    EditorGUILayout.PropertyField(AllowHueControl, Localization.G("label.hue"));
+                    EditorGUILayout.PropertyField(AllowSaturationControl, Localization.G("label.saturation"));
+                    EditorGUILayout.PropertyField(AllowValueControl, Localization.G("label.value"));
+                    EditorGUILayout.PropertyField(AllowGammaControl, Localization.G("label.gamma"));
+                    EditorGUILayout.PropertyField(AllowMonochromeControl, Localization.G("label.monochrome"));
+                    EditorGUILayout.PropertyField(AllowUnlitControl, Localization.G("label.unlit"));
+                    EditorGUILayout.PropertyField(AllowEmissionControl, Localization.G("label.emission"));
+                    EditorGUILayout.PropertyField(AllowShadowEnvControl, Localization.G("label.shadow_env"));
+                    EditorGUILayout.PropertyField(AllowVertexLightControl, Localization.G("label.vertex_light"));
+                    EditorGUILayout.PropertyField(AllowDistanceFadeControl, Localization.G("label.distance_fade"));
+                    EditorGUILayout.PropertyField(AllowLightDirectionControl, Localization.G("label.light_direction"));
+                    
+                    EditorGUILayout.Space(5);
+                    EditorGUILayout.PropertyField(AddResetButton, Localization.G("label.allow_reset"));
                     EditorGUILayout.PropertyField(IsGroupingAdditionalControls, Localization.G("label.grouping_additional_controls"));
-
-
                 }
 
                 using (new EditorGUILayout.VerticalScope(GUI.skin.box))
                 {
                     EditorGUILayout.LabelField(Localization.G("info.initial_val"));
-                    using (new EditorGUILayout.HorizontalScope())
-                    {
-                        EditorGUILayout.Space(10);
-                        EditorGUILayout.LabelField(Localization.G("label.color_temp"), GUILayout.MaxWidth(70.0f), GUILayout.ExpandWidth(false));
-                        EditorGUI.BeginDisabledGroup(AllowColorTempControl.boolValue == false);
-                        EditorGUILayout.PropertyField(InitialTempControlValue, Localization.G(""));
-                        EditorGUI.EndDisabledGroup();
-                    }
-                    using (new EditorGUILayout.HorizontalScope())
-                    {
-                        EditorGUILayout.Space(10);
-                        EditorGUILayout.LabelField(Localization.G("label.saturation"), GUILayout.MaxWidth(70.0f), GUILayout.ExpandWidth(false));
-                        EditorGUI.BeginDisabledGroup(AllowSaturationControl.boolValue == false);
-                        EditorGUILayout.PropertyField(InitialSaturationControlValue, Localization.G(""));
-                        EditorGUI.EndDisabledGroup();
-
-                    }
-                    using (new EditorGUILayout.HorizontalScope())
-                    {
-                        EditorGUILayout.Space(10);
-                        EditorGUILayout.LabelField(Localization.G("label.monochrome"), GUILayout.MaxWidth(70.0f), GUILayout.ExpandWidth(false));
-                        EditorGUI.BeginDisabledGroup(AllowMonochromeControl.boolValue == false);
-                        EditorGUILayout.PropertyField(InitialMonochromeControlValue, Localization.G(""));
-                        EditorGUI.EndDisabledGroup();
-                    }
-                    using (new EditorGUILayout.HorizontalScope())
-                    {
-                        EditorGUILayout.Space(10);
-                        EditorGUILayout.LabelField(Localization.G("label.unlit"), GUILayout.MaxWidth(70.0f), GUILayout.ExpandWidth(false));
-                        EditorGUI.BeginDisabledGroup(AllowUnlitControl.boolValue == false);
-                        EditorGUILayout.PropertyField(InitialUnlitControlValue, Localization.G(""));
-                        EditorGUI.EndDisabledGroup();
-                    }
+                    DrawInitialValueField(Localization.G("label.color_temp"), InitialTempControlValue, AllowColorTempControl);
+                    DrawInitialValueField(Localization.G("label.hue"), InitialHueControlValue, AllowHueControl);
+                    DrawInitialValueField(Localization.G("label.saturation"), InitialSaturationControlValue, AllowSaturationControl);
+                    DrawInitialValueField(Localization.G("label.value"), InitialValueControlValue, AllowValueControl);
+                    DrawInitialValueField(Localization.G("label.gamma"), InitialGammaControlValue, AllowGammaControl);
+                    DrawInitialValueField(Localization.G("label.monochrome"), InitialMonochromeControlValue, AllowMonochromeControl);
+                    DrawInitialValueField(Localization.G("label.unlit"), InitialUnlitControlValue, AllowUnlitControl);
+                    DrawInitialValueField(Localization.G("label.shadow_env"), InitialShadowEnvControlValue, AllowShadowEnvControl);
+                    DrawInitialValueField(Localization.G("label.vertex_light"), InitialVertexLightControlValue, AllowVertexLightControl);
+                    DrawInitialValueField(Localization.G("label.distance_fade"), InitialDistanceFadeControlValue, AllowDistanceFadeControl);
+                    DrawInitialValueField(Localization.G("label.light_direction"), InitialLightDirectionControlValue, AllowLightDirectionControl);
                 }
             }
 
@@ -212,8 +218,8 @@ namespace io.github.azukimochi
             {
                 if (group.IsOpen)
                 {
-                    EditorGUILayout.PropertyField(OverwriteDefaultLightMinMax, Localization.G("label.override_min_max", "tip.override_min_max"));
-                    EditorGUILayout.PropertyField(TargetShaders, Localization.G("label.target_shader", "tip.target_shader"));
+                    EditorGUILayout.PropertyField(OverwriteDefaultLightMinMax, Localization.G("label.override_min_max"));
+                    EditorGUILayout.PropertyField(TargetShaders, Localization.G("label.target_shader"));
                     WriteDefaults.intValue = EditorGUILayout.Popup(Utils.Label("Write Defaults"), WriteDefaults.intValue, new[] { Localization.S("label.match_avatar"), "OFF", "ON" });
                     EditorGUILayout.PropertyField(Excludes, Localization.G("label.excludes"));
                 }
@@ -228,6 +234,18 @@ namespace io.github.azukimochi
             {
                 EditorGUILayout.Separator();
                 Localization.ShowLocalizationUI();
+            }
+        }
+
+        private void DrawInitialValueField(GUIContent label, SerializedProperty property, SerializedProperty allowProperty)
+        {
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                EditorGUILayout.Space(10);
+                EditorGUILayout.LabelField(label, GUILayout.MaxWidth(100.0f), GUILayout.ExpandWidth(false));
+                EditorGUI.BeginDisabledGroup(allowProperty.boolValue == false);
+                EditorGUILayout.PropertyField(property, GUIContent.none);
+                EditorGUI.EndDisabledGroup();
             }
         }
     }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Reflection;
 using UnityEditor;
@@ -14,23 +14,6 @@ namespace io.github.azukimochi
         static ShaderInfo()
         {
             RegisterShaderInfo(LilToon.Instance);
-            RegisterShaderInfo(Sunao.Instance);
-            RegisterShaderInfo(Poiyomi.Instance);
-
-            try
-            {
-                var self = Assembly.GetExecutingAssembly();
-                foreach (var type in AppDomain.CurrentDomain.GetAssemblies().Where(x => x != self).SelectMany(x => x.GetTypes()).Where(x => !x.IsAbstract && typeof(ShaderInfo).IsAssignableFrom(x)))
-                {
-                    var instance = Activator.CreateInstance(type) as ShaderInfo;
-                    RegisterShaderInfo(instance);
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError(ex);
-            }
-
             InitializeRuntimeMethods();
         }
 

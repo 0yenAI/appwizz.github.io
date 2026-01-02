@@ -1,14 +1,13 @@
 {
-    "name": "io.github.azukimochi.light-limit-changer.editor",
+    "name": "io.github.azukimochi.vr-light.editor",
     "rootNamespace": "",
     "references": [
         "nadena.dev.modular-avatar.core",
-        "io.github.azukimochi.light-limit-changer",
+        "io.github.azukimochi.vr-light",
         "nadena.dev.modular-avatar.core.editor",
         "nadena.dev.ndmf",
         "nadena.dev.ndmf.runtime",
-        "nadena.dev.ndmf.vrchat",
-        "ThryAssemblyDefinition"
+        "nadena.dev.ndmf.vrchat"
     ],
     "includePlatforms": [
         "Editor"
@@ -27,12 +26,6 @@
     ],
     "autoReferenced": false,
     "defineConstraints": [],
-    "versionDefines": [
-        {
-            "name": "com.poiyomi.toon",
-            "expression": "",
-            "define": "POIYOMI"
-        }
-    ],
+    "versionDefines": [],
     "noEngineReferences": false
 }

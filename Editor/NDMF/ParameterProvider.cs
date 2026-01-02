@@ -1,9 +1,5 @@
-﻿using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using nadena.dev.ndmf;
 using UnityEngine;
 
@@ -49,6 +45,22 @@ namespace io.github.azukimochi
 
             if (parameters.AllowEmissionControl)
                 yield return Parameter<float>(Passes.ParameterName_Emission);
+
+            // New Parameters
+            if (parameters.AllowHueControl)
+                yield return Parameter<float>(Passes.ParameterName_Hue);
+            if (parameters.AllowValueControl)
+                yield return Parameter<float>(Passes.ParameterName_Brightness);
+            if (parameters.AllowGammaControl)
+                yield return Parameter<float>(Passes.ParameterName_Gamma);
+            if (parameters.AllowShadowEnvControl)
+                yield return Parameter<float>(Passes.ParameterName_ShadowEnv);
+            if (parameters.AllowVertexLightControl)
+                yield return Parameter<float>(Passes.ParameterName_VertexLight);
+            if (parameters.AllowDistanceFadeControl)
+                yield return Parameter<float>(Passes.ParameterName_DistanceFade);
+            if (parameters.AllowLightDirectionControl)
+                yield return Parameter<float>(Passes.ParameterName_LightDirection);
         }
 
         private ProvidedParameter Parameter<T>(string name, bool sync = true, ParameterNamespace @namespace = ParameterNamespace.Animator) 

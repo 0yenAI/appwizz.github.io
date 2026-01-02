@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 
 namespace io.github.azukimochi
@@ -34,6 +34,16 @@ namespace io.github.azukimochi
         public bool AllowMonochromeControl = false;
         public bool AllowUnlitControl = false;
         public bool AllowEmissionControl = false;
+
+        // New Controls
+        public bool AllowHueControl = false;
+        public bool AllowValueControl = false;
+        public bool AllowGammaControl = false;
+        public bool AllowShadowEnvControl = false;
+        public bool AllowVertexLightControl = false;
+        public bool AllowDistanceFadeControl = false;
+        public bool AllowLightDirectionControl = false;
+
         public bool AddResetButton = false;
         
         [Range(0,1)]
@@ -41,6 +51,15 @@ namespace io.github.azukimochi
 
         [Range(0,1)]
         public float InitialSaturationControlValue = 0.5f;
+
+        [Range(0,1)]
+        public float InitialHueControlValue = 0.5f;
+
+        [Range(0,1)]
+        public float InitialValueControlValue = 0.5f;
+
+        [Range(0,1)]
+        public float InitialGammaControlValue = 0.5f;
         
         [Range(0,1)]
         public float InitialMonochromeControlValue = 0.0f;
@@ -53,9 +72,22 @@ namespace io.github.azukimochi
         
         [Range(0,1)]
         public float InitialUnlitControlValue = 0.0f;
+
+        [Range(0,1)]
+        public float InitialShadowEnvControlValue = 0.5f;
+
+        [Range(0,1)]
+        public float InitialVertexLightControlValue = 0.5f;
+
+        [Range(0,1)]
+        public float InitialDistanceFadeControlValue = 0.0f;
+
+        [Range(0,1)]
+        public float InitialLightDirectionControlValue = 0.5f;
         
         public bool IsSeparateLightControl = false;
 
-        public bool IsGroupingAdditionalControls = false;
+        // Changed default to true to prevent menu overflow with new parameters
+        public bool IsGroupingAdditionalControls = true;
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using nadena.dev.modular_avatar.core;
@@ -202,6 +202,7 @@ namespace io.github.azukimochi
                         if (additionalMenu == null)
                         {
                             additionalMenu = ScriptableObject.CreateInstance<VRCExpressionsMenu>().AddTo(cache);
+                            additionalMenu.name = Localization.S("ExpressionMenu.Control"); // Set name for clarity
 
                             mainMenu.controls.Add(new VRCExpressionsMenu.Control
                             {
@@ -248,7 +249,7 @@ namespace io.github.azukimochi
                     {
                         new VRCExpressionsMenu.Control
                         {
-                            name = "Light Limit Changer",
+                            name = "VR-Light", // Changed from Light Limit Changer
                             icon = Icons.LLC,
                             type = VRCExpressionsMenu.Control.ControlType.SubMenu,
                             subMenu = mainMenu,

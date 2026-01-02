@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using gomoru.su;
 using nadena.dev.modular_avatar.core;
@@ -41,6 +41,16 @@ namespace io.github.azukimochi
         internal const string ParameterName_Emission = "LightLimitEmission";
         internal const string ParameterName_Reset = "LightLimitReset";
         internal const string ParameterName_Monochrome = "LightLimitMonochrome";
+        
+        // New Parameters
+        internal const string ParameterName_Hue = "LightLimitHue";
+        internal const string ParameterName_Brightness = "LightLimitBrightness"; // Value
+        internal const string ParameterName_Gamma = "LightLimitGamma";
+        internal const string ParameterName_ShadowEnv = "LightLimitShadowEnv";
+        internal const string ParameterName_VertexLight = "LightLimitVertexLight";
+        internal const string ParameterName_DistanceFade = "LightLimitDistFade";
+        internal const string ParameterName_LightDirection = "LightLimitDir";
+
 
         private static Session GetSession(BuildContext context)
         {
@@ -155,6 +165,43 @@ namespace io.github.azukimochi
                 {
                     targetControl |= LightLimitControlType.Emission;
                     controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Emission, Localization.S("ExpressionMenu.emission"), "Emission", ParameterName_Emission, 1.0f, Icons.Emission, defaultAnimation));
+                }
+
+                // New Controls
+                if (parameters.AllowHueControl)
+                {
+                    targetControl |= LightLimitControlType.Hue;
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Hue, Localization.S("label.hue"), "Hue", ParameterName_Hue, parameters.InitialHueControlValue, null, defaultAnimation));
+                }
+                if (parameters.AllowValueControl)
+                {
+                    targetControl |= LightLimitControlType.Value;
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Value, Localization.S("label.value"), "Value", ParameterName_Brightness, parameters.InitialValueControlValue, null, defaultAnimation));
+                }
+                if (parameters.AllowGammaControl)
+                {
+                    targetControl |= LightLimitControlType.Gamma;
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.Gamma, Localization.S("label.gamma"), "Gamma", ParameterName_Gamma, parameters.InitialGammaControlValue, null, defaultAnimation));
+                }
+                if (parameters.AllowShadowEnvControl)
+                {
+                    targetControl |= LightLimitControlType.ShadowEnv;
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.ShadowEnv, Localization.S("label.shadow_env"), "ShadowEnv", ParameterName_ShadowEnv, parameters.InitialShadowEnvControlValue, null, defaultAnimation));
+                }
+                if (parameters.AllowVertexLightControl)
+                {
+                    targetControl |= LightLimitControlType.VertexLight;
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.VertexLight, Localization.S("label.vertex_light"), "VertexLight", ParameterName_VertexLight, parameters.InitialVertexLightControlValue, null, defaultAnimation));
+                }
+                if (parameters.AllowDistanceFadeControl)
+                {
+                    targetControl |= LightLimitControlType.DistanceFade;
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.DistanceFade, Localization.S("label.distance_fade"), "DistanceFade", ParameterName_DistanceFade, parameters.InitialDistanceFadeControlValue, null, defaultAnimation));
+                }
+                if (parameters.AllowLightDirectionControl)
+                {
+                    targetControl |= LightLimitControlType.LightDirection;
+                    controls.Add(ControlAnimationContainer.Create(LightLimitControlType.LightDirection, Localization.S("label.light_direction"), "LightDirection", ParameterName_LightDirection, parameters.InitialLightDirectionControlValue, null, defaultAnimation));
                 }
 
 

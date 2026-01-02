@@ -1,7 +1,7 @@
-# LightLimitChanger
+# VR-Light
 ### これは何
 シェーダーの明るさの下限/上限のアニメーションを生成するツールです。  
-現在Liltoon / Poiyomi / Sunao シェーダーに対応
+現在 Liltoon シェーダーに対応
 
 MAで使用できるPrefab形式で生成するため、非破壊かつアバターのFXへ変更を加えません。
 
@@ -21,8 +21,3 @@ https://azukimochi.github.io/LLC-Docs/docs/howtouse/howtouse-basic/
 https://github.com/Azukimochi/LightLimitChangerForMA/releases
 
 ![image](https://github.com/Azukimochi/LightLimitChangerForMA/assets/103747350/525c3023-59f5-4e5f-87bb-c7daeef8b7e8)
-
-
-
-
- 

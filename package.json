@@ -1,7 +1,7 @@
 {
   "name": "io.github.azukimochi.vr-light",
   "version": "1.0.0",
-  "license": "All rights reserved by Kai AppaWizz",
+  "license": "All rights reserved by Kai AppWizz",
   "unity": "2020.3",
   "displayName": "VR-Light",
   "description": "Adjust lilToon light limits and colors in VRChat via Action Menu (Modular Avatar compatible)",
@@ -11,7 +11,7 @@
     "nadena.dev.ndmf": "^1.4.0"
   },
   "author": {
-    "name": "Kai AppaWizz",
+    "name": "Kai AppWizz",
     "email": "appa@wizz.com",
     "url": "https://github.com/0yenAI"
   },

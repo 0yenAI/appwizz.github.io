@@ -1,16 +1,15 @@
-using io.github.azukimochi;
 using nadena.dev.ndmf;
 using UnityEngine;
 
-[assembly: ExportsPlugin(typeof(PluginDefinition))]
+[assembly: ExportsPlugin(typeof(pm.booth.appwizz.vrlight.PluginDefinition))]
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     internal sealed class PluginDefinition : Plugin<PluginDefinition>
     {
-        public override string QualifiedName => "pm.booth.appwiz.vrlight";
+        public override string QualifiedName => "pm.booth.appwizz.vrlight";
         
-        public override string DisplayName => "VR-Light";
+        public override string DisplayName => "VRLight";
 
         private const string ModularAvatarQualifiedName = "nadena.dev.modular-avatar";
 

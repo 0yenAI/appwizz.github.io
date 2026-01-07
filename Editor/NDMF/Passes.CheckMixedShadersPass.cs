@@ -1,15 +1,15 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using nadena.dev.ndmf;
 using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     internal static partial class Passes
     {
-        internal sealed class CheckMixedShadersPass : LightLimitChangerBasePass<CheckMixedShadersPass>
+        internal sealed class CheckMixedShadersPass : VRLightBasePass<CheckMixedShadersPass>
         {
-            protected override void Execute(BuildContext context, Session session, LightLimitChangerObjectCache cache)
+            protected override void Execute(BuildContext context, Session session, VRLightObjectCache cache)
             {
                 var renderers = new List<(Renderer Renderer, Material Material)>();
                 foreach(var renderer in session.TargetRenderers)

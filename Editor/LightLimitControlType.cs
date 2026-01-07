@@ -1,9 +1,9 @@
 using System;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     [Flags]
-    public enum LightLimitControlType
+    public enum VRLightControlType
     {
         Light = LightMin | LightMax,
         Saturation = 1 << 1,
@@ -27,10 +27,15 @@ namespace io.github.azukimochi
         MatCap = 1 << 16,
         Outline = 1 << 17,
         LocalLight = 1 << 18,
+        Backlight = 1 << 19,
+        ShadowBorder = 1 << 20,
+        ShadowBlur = 1 << 21,
+        MainColorCorrection = 1 << 22,
 
         // Modified: Removed LightDirection from AdditionalControls so it appears in Main Menu by default
         AdditionalControls = Saturation | Unlit | ColorTemperature | Monochrome | Emission 
                            | Hue | Value | Gamma | ShadowEnv | VertexLight | DistanceFade 
-                           | RimLight | MatCap | Outline | LocalLight,
+                           | RimLight | MatCap | Outline | LocalLight | Backlight 
+                           | ShadowBorder | ShadowBlur | MainColorCorrection,
     }
 }

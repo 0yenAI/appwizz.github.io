@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     partial class ShaderInfo
     {
@@ -42,7 +42,7 @@ namespace io.github.azukimochi
                 public static readonly float MonochromeLit = 0;
             }
 
-            public override bool TryNormalizeMaterial(Material material, LightLimitChangerObjectCache cache)
+            public override bool TryNormalizeMaterial(Material material, VRLightObjectCache cache)
             {
                 bool result = false;
                 bool bakeFlag = false;
@@ -82,14 +82,14 @@ namespace io.github.azukimochi
 
             public override void SetControlAnimation(in ControlAnimationContainer container, in ControlAnimationParameters parameters)
             {
-                if (container.ControlType.HasFlag(LightLimitControlType.LightMin))
+                if (container.ControlType.HasFlag(VRLightControlType.LightMin))
                 {
                     container.Default.SetParameterAnimation(parameters, _MinimumLight, parameters.DefaultMinLightValue);
 
                     container.Control.SetParameterAnimation(parameters, _MinimumLight, parameters.MinLightValue, parameters.MaxLightValue);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.LightMax))
+                if (container.ControlType.HasFlag(VRLightControlType.LightMax))
                 {
                     container.Default.SetParameterAnimation(parameters, _DirectionalLight, parameters.DefaultMaxLightValue);
                     container.Default.SetParameterAnimation(parameters, _PointLight, parameters.DefaultMaxLightValue);
@@ -101,19 +101,19 @@ namespace io.github.azukimochi
                     container.Control.SetParameterAnimation(parameters, _SHLight, curve);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.Monochrome))
+                if (container.ControlType.HasFlag(VRLightControlType.Monochrome))
                 {
                     container.Default.SetParameterAnimation(parameters, _MonochromeLit, parameters.DefaultMonochromeLightingValue);
                     container.Control.SetParameterAnimation(parameters, _MonochromeLit, 0, 1);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.Unlit))
+                if (container.ControlType.HasFlag(VRLightControlType.Unlit))
                 {
                     container.Default.SetParameterAnimation(parameters, _Unlit, 0);
                     container.Control.SetParameterAnimation(parameters, _Unlit, 0, 1);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.ColorTemperature))
+                if (container.ControlType.HasFlag(VRLightControlType.ColorTemperature))
                 {
                     container.Default.SetParameterAnimation(parameters, _Color, DefaultParameters.Color);
                     container.Control.SetColorTempertureAnimation(parameters, _Color, DefaultParameters.Color);

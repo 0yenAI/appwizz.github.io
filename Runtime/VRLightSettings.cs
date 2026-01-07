@@ -2,13 +2,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using VRC.SDKBase;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Modular Avatar/VR-Light")]
-    public sealed class LightLimitChangerSettings : MonoBehaviour, IEditorOnly, ISerializationCallbackReceiver
+    [AddComponentMenu("Modular Avatar/VRLight")]
+    public sealed class VRLightSettings : MonoBehaviour, IEditorOnly, ISerializationCallbackReceiver
     {
-        public LightLimitChangerParameters Parameters = new LightLimitChangerParameters();
+        public VRLightParameters Parameters = new VRLightParameters();
 
 #if UNITY_2022_1_OR_NEWER
         [NonReorderable]
@@ -30,7 +30,7 @@ namespace io.github.azukimochi
 
         public void OnBeforeSerialize()
         {
-            // nop....
+            // nop..
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using nadena.dev.modular_avatar.core;
@@ -6,13 +6,13 @@ using nadena.dev.ndmf;
 using UnityEditor;
 using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     internal static partial class Passes
     {
-        internal sealed class CollectTargetRenderersPass : LightLimitChangerBasePass<CollectTargetRenderersPass>
+        internal sealed class CollectTargetRenderersPass : VRLightBasePass<CollectTargetRenderersPass>
         {
-            protected override void Execute(BuildContext context, Session session, LightLimitChangerObjectCache cache)
+            protected override void Execute(BuildContext context, Session session, VRLightObjectCache cache)
             {
                 var list = session.TargetRenderers;
 

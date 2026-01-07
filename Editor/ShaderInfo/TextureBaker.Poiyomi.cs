@@ -1,6 +1,6 @@
-﻿using UnityEngine;
+using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     internal sealed class PoiyomiTextureBaker : TextureBaker
     {
@@ -13,7 +13,7 @@ namespace io.github.azukimochi
             get
             {
                 if (_material == null)
-                    _material = new Material(Shader.Find("Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"));
+                    _material = new Material(Shader.Find("Hidden/VRLight/TextureBaker/Poiyomi Toon"));
                 return _material;
             }
         }

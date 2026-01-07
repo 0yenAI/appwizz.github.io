@@ -1,6 +1,6 @@
-﻿using UnityEngine;
+using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     internal sealed class DefaultTextureBaker : TextureBaker
     {
@@ -9,7 +9,7 @@ namespace io.github.azukimochi
             get
             {
                 if (_material == null)
-                    _material = new Material(Shader.Find("Hidden/LightLimitChanger/TextureBaker/Default"));
+                    _material = new Material(Shader.Find("Hidden/VRLight/TextureBaker/Default"));
                 return _material;
             }
         }

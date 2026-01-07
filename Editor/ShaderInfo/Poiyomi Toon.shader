@@ -6,7 +6,7 @@
 // This file is used for texture baking.
 
 // Shader ".poiyomi/Poiyomi Toon"
-Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
+Shader "Hidden/VRLight/TextureBaker/Poiyomi Toon"
 {
 	Properties
 	{
@@ -3193,8 +3193,8 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 		_VoronoiScale ("Scale", Float) = 5.0
 		[Vector3]_VoronoiSpeed ("Speed", Vector) = (1.0, 1.0, 1.0)
 		
-		[HideInInspector] m_start_voronoiRandom ("Voronoi Random Cell Color--{reference_property:_VoronoiEnableRandomCellColor}", Int) = 0
-		[HideInInspector][ToggleUI]_VoronoiEnableRandomCellColor ("Rando Cell Col", Int) = 0
+		[HideInInspector] m_start_voronoiRandom ("Voronoi Random Cell Color--{reference_property:_VoronoiEnableRandomCeVRLightolor}", Int) = 0
+		[HideInInspector][ToggleUI]_VoronoiEnableRandomCeVRLightolor ("Rando Cell Col", Int) = 0
 		[MultiSlider]_VoronoiRandomMinMaxSaturation ("Saturation Range", Vector) = (0.8, 1, 0, 1)
 		[MultiSlider]_VoronoiRandomMinMaxBrightness ("Brightness Range", Vector) = (0.8, 1, 0, 1)
 		[HideInInspector] m_end_voronoiRandom ("Voronoi Random Cell Color", Float) = 0
@@ -3230,7 +3230,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 		[HideInInspector] m_AudioLinkCategory (" Audio Link--{reference_property:_EnableAudioLink}", Float) = 0
 		[HideInInspector] m_start_audioLink ("Audio Link", Float) = 0
 		[HideInInspector][ThryToggle(POI_AUDIOLINK)] _EnableAudioLink ("Enabled", Float) = 0
-		[Helpbox(1)] _AudioLinkHelp ("This section houses the global controls for audio link. Controls for individual features are in their respective sections. (Emission, Dissolve, etc...)", Int) = 0
+		[Helpbox(1)] _AudioLinkHelp ("This section houses the global controls for audio link. Controls for individual features are in their respective sections. (Emission, Dissolve, etc..)", Int) = 0
 		[ToggleUI] _AudioLinkAnimToggle ("Anim Toggle", Float) = 1
 		/*
 		_AudioLinkDelay ("Delay", Range(0, 1)) = 0
@@ -12296,7 +12296,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			float2 _VoronoiGradient;
 			float _VoronoiScale;
 			float3 _VoronoiSpeed;
-			float _VoronoiEnableRandomCellColor;
+			float _VoronoiEnableRandomCeVRLightolor;
 			float2 _VoronoiRandomMinMaxSaturation;
 			float2 _VoronoiRandomMinMaxBrightness;
 			float _VoronoiNoiseIntensity;
@@ -14931,8 +14931,8 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			
 			#if defined(_STOCHASTICMODE_DELIOT_HEITZ)
 			// UV Offsets and blend weights
-			// UVBW[0...2].xy = UV Offsets
-			// UVBW[0...2].z = Blend Weights
+			// UVBW[0..2].xy = UV Offsets
+			// UVBW[0..2].z = Blend Weights
 			float3x3 DeliotHeitzStochasticUVBW(float2 uv)
 			{
 				// UV transformed into triangular grid space with UV scaled by approximation of 2*sqrt(3)
@@ -14961,8 +14961,8 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			
 			float4 DeliotHeitzSampleTexture(Texture2D tex, SamplerState texSampler, float2 uv, float2 dx, float2 dy)
 			{
-				// UVBW[0...2].xy = UV Offsets
-				// UVBW[0...2].z = Blend Weights
+				// UVBW[0..2].xy = UV Offsets
+				// UVBW[0..2].z = Blend Weights
 				float3x3 UVBW = DeliotHeitzStochasticUVBW(uv);
 				
 				//blend samples with calculated weights
@@ -15006,8 +15006,8 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			}
 			
 			// UV Offsets and base blend weights
-			// UVBWR[0...2].xy = UV Offsets
-			// UVBWR[0...2].zw = rotation costh/sinth -> reconstruct rotation matrix with float2x2(UVBWR[n].z, -UVBWR[n].w, UVBWR[n].w, UVBWR[n].z)
+			// UVBWR[0..2].xy = UV Offsets
+			// UVBWR[0..2].zw = rotation costh/sinth -> reconstruct rotation matrix with float2x2(UVBWR[n].z, -UVBWR[n].w, UVBWR[n].w, UVBWR[n].z)
 			// UVBWR[3].xyz = Blend Weights (w unused) - needs luminance weighting
 			float4x4 HextileUVBWR(float2 uv)
 			{
@@ -16266,7 +16266,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			
 			//ifex _LTCGIEnabled!=1
 			#ifdef POI_LTCGI
-			// #include "../../ThirdParty/LTCGI/LTCGI_structs.cginc"
+			// #include "././ThirdParty/LTCGI/LTCGI_structs.cginc"
 			// LTCGI_structs.cginc
 			#define LTCGI_COLORMODE_STATIC 0
 			#define LTCGI_COLORMODE_TEXTURE 1
@@ -16324,7 +16324,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			#define LTCGI_V2_DIFFUSE_CALLBACK callback_diffuse
 			#define LTCGI_V2_SPECULAR_CALLBACK callback_specular
 			
-			// #include "../../ThirdParty/LTCGI/LTCGI.cginc"
+			// #include "././ThirdParty/LTCGI/LTCGI.cginc"
 			// LTCGI.cginc
 			// #include "LTCGI_config.cginc"
 			// LTCGI_config.cginc
@@ -16369,7 +16369,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			///
 			
 			// Allow statically textured lights.
-			// (deprecated: doesn't really cause any improvement when disabled...)
+			// (deprecated: doesn't really cause any improvement when disabled..)
 			#define LTCGI_STATIC_TEXTURES
 			
 			// keep in sync with LTCGI_Controller.cs
@@ -16682,7 +16682,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 				}
 				
 				// inlining these branches *unconditionally* breaks the [forcecase] above
-				// ...yeah I know
+				// ..yeah I know
 				if (n == 3)
 				L[3] = L[0];
 				if (n == 4)
@@ -17806,7 +17806,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			float3 ShadeSH9_wrapped(float3 normal, float wrap)
 			{
 				float3 x0, x1, x2;
-				float3 conv = lerp(GreenWrapSH(wrap), GreenWrapSHOpt(wrap), _LightingWrappedNormalization); // Should try optimizing this...
+				float3 conv = lerp(GreenWrapSH(wrap), GreenWrapSHOpt(wrap), _LightingWrappedNormalization); // Should try optimizing this..
 				conv *= float3(1, 1.5, 4); // Undo pre-applied cosine convolution by using the inverse
 				
 				// Constant (L0)
@@ -23327,7 +23327,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 				float4 outerColor = _VoronoiOuterColor;
 				float4 innerColor = _VoronoiInnerColor;
 				
-				if (_VoronoiEnableRandomCellColor == 1)
+				if (_VoronoiEnableRandomCeVRLightolor == 1)
 				{
 					float3 rando = random3(randomPoint);
 					fixed hue = rando.x;
@@ -28360,7 +28360,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			float2 _VoronoiGradient;
 			float _VoronoiScale;
 			float3 _VoronoiSpeed;
-			float _VoronoiEnableRandomCellColor;
+			float _VoronoiEnableRandomCeVRLightolor;
 			float2 _VoronoiRandomMinMaxSaturation;
 			float2 _VoronoiRandomMinMaxBrightness;
 			float _VoronoiNoiseIntensity;
@@ -30995,8 +30995,8 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			
 			#if defined(_STOCHASTICMODE_DELIOT_HEITZ)
 			// UV Offsets and blend weights
-			// UVBW[0...2].xy = UV Offsets
-			// UVBW[0...2].z = Blend Weights
+			// UVBW[0..2].xy = UV Offsets
+			// UVBW[0..2].z = Blend Weights
 			float3x3 DeliotHeitzStochasticUVBW(float2 uv)
 			{
 				// UV transformed into triangular grid space with UV scaled by approximation of 2*sqrt(3)
@@ -31025,8 +31025,8 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			
 			float4 DeliotHeitzSampleTexture(Texture2D tex, SamplerState texSampler, float2 uv, float2 dx, float2 dy)
 			{
-				// UVBW[0...2].xy = UV Offsets
-				// UVBW[0...2].z = Blend Weights
+				// UVBW[0..2].xy = UV Offsets
+				// UVBW[0..2].z = Blend Weights
 				float3x3 UVBW = DeliotHeitzStochasticUVBW(uv);
 				
 				//blend samples with calculated weights
@@ -31070,8 +31070,8 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			}
 			
 			// UV Offsets and base blend weights
-			// UVBWR[0...2].xy = UV Offsets
-			// UVBWR[0...2].zw = rotation costh/sinth -> reconstruct rotation matrix with float2x2(UVBWR[n].z, -UVBWR[n].w, UVBWR[n].w, UVBWR[n].z)
+			// UVBWR[0..2].xy = UV Offsets
+			// UVBWR[0..2].zw = rotation costh/sinth -> reconstruct rotation matrix with float2x2(UVBWR[n].z, -UVBWR[n].w, UVBWR[n].w, UVBWR[n].z)
 			// UVBWR[3].xyz = Blend Weights (w unused) - needs luminance weighting
 			float4x4 HextileUVBWR(float2 uv)
 			{
@@ -32590,7 +32590,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			float3 ShadeSH9_wrapped(float3 normal, float wrap)
 			{
 				float3 x0, x1, x2;
-				float3 conv = lerp(GreenWrapSH(wrap), GreenWrapSHOpt(wrap), _LightingWrappedNormalization); // Should try optimizing this...
+				float3 conv = lerp(GreenWrapSH(wrap), GreenWrapSHOpt(wrap), _LightingWrappedNormalization); // Should try optimizing this..
 				conv *= float3(1, 1.5, 4); // Undo pre-applied cosine convolution by using the inverse
 				
 				// Constant (L0)
@@ -37612,7 +37612,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 				float4 outerColor = _VoronoiOuterColor;
 				float4 innerColor = _VoronoiInnerColor;
 				
-				if (_VoronoiEnableRandomCellColor == 1)
+				if (_VoronoiEnableRandomCeVRLightolor == 1)
 				{
 					float3 rando = random3(randomPoint);
 					fixed hue = rando.x;
@@ -40793,7 +40793,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			float2 _VoronoiGradient;
 			float _VoronoiScale;
 			float3 _VoronoiSpeed;
-			float _VoronoiEnableRandomCellColor;
+			float _VoronoiEnableRandomCeVRLightolor;
 			float2 _VoronoiRandomMinMaxSaturation;
 			float2 _VoronoiRandomMinMaxBrightness;
 			float _VoronoiNoiseIntensity;
@@ -43392,8 +43392,8 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			
 			#if defined(_STOCHASTICMODE_DELIOT_HEITZ)
 			// UV Offsets and blend weights
-			// UVBW[0...2].xy = UV Offsets
-			// UVBW[0...2].z = Blend Weights
+			// UVBW[0..2].xy = UV Offsets
+			// UVBW[0..2].z = Blend Weights
 			float3x3 DeliotHeitzStochasticUVBW(float2 uv)
 			{
 				// UV transformed into triangular grid space with UV scaled by approximation of 2*sqrt(3)
@@ -43422,8 +43422,8 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			
 			float4 DeliotHeitzSampleTexture(Texture2D tex, SamplerState texSampler, float2 uv, float2 dx, float2 dy)
 			{
-				// UVBW[0...2].xy = UV Offsets
-				// UVBW[0...2].z = Blend Weights
+				// UVBW[0..2].xy = UV Offsets
+				// UVBW[0..2].z = Blend Weights
 				float3x3 UVBW = DeliotHeitzStochasticUVBW(uv);
 				
 				//blend samples with calculated weights
@@ -43467,8 +43467,8 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			}
 			
 			// UV Offsets and base blend weights
-			// UVBWR[0...2].xy = UV Offsets
-			// UVBWR[0...2].zw = rotation costh/sinth -> reconstruct rotation matrix with float2x2(UVBWR[n].z, -UVBWR[n].w, UVBWR[n].w, UVBWR[n].z)
+			// UVBWR[0..2].xy = UV Offsets
+			// UVBWR[0..2].zw = rotation costh/sinth -> reconstruct rotation matrix with float2x2(UVBWR[n].z, -UVBWR[n].w, UVBWR[n].w, UVBWR[n].z)
 			// UVBWR[3].xyz = Blend Weights (w unused) - needs luminance weighting
 			float4x4 HextileUVBWR(float2 uv)
 			{
@@ -44616,7 +44616,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			float3 ShadeSH9_wrapped(float3 normal, float wrap)
 			{
 				float3 x0, x1, x2;
-				float3 conv = lerp(GreenWrapSH(wrap), GreenWrapSHOpt(wrap), _LightingWrappedNormalization); // Should try optimizing this...
+				float3 conv = lerp(GreenWrapSH(wrap), GreenWrapSHOpt(wrap), _LightingWrappedNormalization); // Should try optimizing this..
 				conv *= float3(1, 1.5, 4); // Undo pre-applied cosine convolution by using the inverse
 				
 				// Constant (L0)
@@ -46344,7 +46344,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 				float4 outerColor = _VoronoiOuterColor;
 				float4 innerColor = _VoronoiInnerColor;
 				
-				if (_VoronoiEnableRandomCellColor == 1)
+				if (_VoronoiEnableRandomCeVRLightolor == 1)
 				{
 					float3 rando = random3(randomPoint);
 					fixed hue = rando.x;
@@ -49050,7 +49050,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			float2 _VoronoiGradient;
 			float _VoronoiScale;
 			float3 _VoronoiSpeed;
-			float _VoronoiEnableRandomCellColor;
+			float _VoronoiEnableRandomCeVRLightolor;
 			float2 _VoronoiRandomMinMaxSaturation;
 			float2 _VoronoiRandomMinMaxBrightness;
 			float _VoronoiNoiseIntensity;
@@ -51649,8 +51649,8 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			
 			#if defined(_STOCHASTICMODE_DELIOT_HEITZ)
 			// UV Offsets and blend weights
-			// UVBW[0...2].xy = UV Offsets
-			// UVBW[0...2].z = Blend Weights
+			// UVBW[0..2].xy = UV Offsets
+			// UVBW[0..2].z = Blend Weights
 			float3x3 DeliotHeitzStochasticUVBW(float2 uv)
 			{
 				// UV transformed into triangular grid space with UV scaled by approximation of 2*sqrt(3)
@@ -51679,8 +51679,8 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			
 			float4 DeliotHeitzSampleTexture(Texture2D tex, SamplerState texSampler, float2 uv, float2 dx, float2 dy)
 			{
-				// UVBW[0...2].xy = UV Offsets
-				// UVBW[0...2].z = Blend Weights
+				// UVBW[0..2].xy = UV Offsets
+				// UVBW[0..2].z = Blend Weights
 				float3x3 UVBW = DeliotHeitzStochasticUVBW(uv);
 				
 				//blend samples with calculated weights
@@ -51724,8 +51724,8 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 			}
 			
 			// UV Offsets and base blend weights
-			// UVBWR[0...2].xy = UV Offsets
-			// UVBWR[0...2].zw = rotation costh/sinth -> reconstruct rotation matrix with float2x2(UVBWR[n].z, -UVBWR[n].w, UVBWR[n].w, UVBWR[n].z)
+			// UVBWR[0..2].xy = UV Offsets
+			// UVBWR[0..2].zw = rotation costh/sinth -> reconstruct rotation matrix with float2x2(UVBWR[n].z, -UVBWR[n].w, UVBWR[n].w, UVBWR[n].z)
 			// UVBWR[3].xyz = Blend Weights (w unused) - needs luminance weighting
 			float4x4 HextileUVBWR(float2 uv)
 			{
@@ -53953,7 +53953,7 @@ Shader "Hidden/LightLimitChanger/TextureBaker/Poiyomi Toon"
 				float4 outerColor = _VoronoiOuterColor;
 				float4 innerColor = _VoronoiInnerColor;
 				
-				if (_VoronoiEnableRandomCellColor == 1)
+				if (_VoronoiEnableRandomCeVRLightolor == 1)
 				{
 					float3 rando = random3(randomPoint);
 					fixed hue = rando.x;

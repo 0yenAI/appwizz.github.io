@@ -9,24 +9,24 @@ using VRC.Core;
 using VRC.SDK3.Avatars.Components;
 using VRC.SDK3.Avatars.ScriptableObjects;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     partial class Passes
     {
-        internal sealed class FinalizePass : LightLimitChangerBasePass<FinalizePass>
+        internal sealed class FinalizePass : VRLightBasePass<FinalizePass>
         {
             private GameObject _avatarObject;
             private Session _session;
-            private LightLimitChangerObjectCache _cache;
+            private VRLightObjectCache _cache;
 
             protected override bool IsForceRun => true;
 
-            protected override void Execute(BuildContext context, Session session, LightLimitChangerObjectCache cache)
+            protected override void Execute(BuildContext context, Session session, VRLightObjectCache cache)
             {
                 Run(context.AvatarRootObject, session, cache);
             }
 
-            internal static void Run(GameObject avatarObject, Session session, LightLimitChangerObjectCache cache)
+            internal static void Run(GameObject avatarObject, Session session, VRLightObjectCache cache)
             {
                 var obj = session.Settings?.gameObject;
                 
@@ -52,13 +52,13 @@ namespace io.github.azukimochi
                 var menuInstaller = obj.GetOrAddComponent<ModularAvatarMenuInstaller>();
 
 
-                var animator = new AnimatorController() { name = "LLC" }.AddTo(cache);
+                var animator = new AnimatorController() { name = "VRLight" }.AddTo(cache);
                 mergeAnimator.animator = animator;
                 mergeAnimator.layerType = VRCAvatarDescriptor.AnimLayerType.FX;
                 mergeAnimator.pathMode = MergeAnimatorPathMode.Absolute;
                 mergeAnimator.matchAvatarWriteDefaults = session.Settings.WriteDefaults == WriteDefaultsSetting.MatchAvatar;
 
-                var animatorWD = new AnimatorController() { name = "LLC WD ON" }.AddTo(cache);
+                var animatorWD = new AnimatorController() { name = "VRLight WD ON" }.AddTo(cache);
                 mergeAnimator_wd.animator = animatorWD;
                 mergeAnimator_wd.layerType = VRCAvatarDescriptor.AnimLayerType.FX;
                 mergeAnimator_wd.pathMode = MergeAnimatorPathMode.Absolute;
@@ -67,14 +67,14 @@ namespace io.github.azukimochi
                 // DirectBlendTree to AnimatorController layer
                 {
                     var layer = session.DirectBlendTree.ToAnimatorControllerLayer(cache.Container);
-                    layer.name = "LightLimitChanger";
+                    layer.name = "VRLight";
                     layer.defaultWeight = 1;
                     animatorWD.AddLayer(layer);
                 }
 
                 if (session.Parameters.AddResetButton)
                 {
-                    animator.AddLayer("LightLimitChanger Reset");
+                    animator.AddLayer("VRLight Reset");
                     var layer = animator.layers.Last();
                     layer.defaultWeight = 1;
                     var stateMachine = layer.stateMachine;
@@ -134,7 +134,7 @@ namespace io.github.azukimochi
 
                 menuInstaller.menuToAppend = CreateMenu(session, cache);
 
-                foreach (var component in avatarObject.GetComponentsInChildren<LightLimitChangerSettings>(true))
+                foreach (var component in avatarObject.GetComponentsInChildren<VRLightSettings>(true))
                 {
                     component.Destroy();
                 }
@@ -168,7 +168,7 @@ namespace io.github.azukimochi
             }
 
 
-            private static VRCExpressionsMenu CreateMenu(Session session, LightLimitChangerObjectCache cache)
+            private static VRCExpressionsMenu CreateMenu(Session session, VRLightObjectCache cache)
             {
                 var mainMenu = ScriptableObject.CreateInstance<VRCExpressionsMenu>().AddTo(cache);
                 VRCExpressionsMenu additionalMenu = null;
@@ -193,7 +193,7 @@ namespace io.github.azukimochi
                         continue;
 
                     VRCExpressionsMenu menu;
-                    if (!session.Parameters.IsGroupingAdditionalControls || !LightLimitControlType.AdditionalControls.HasFlag(control.ControlType))
+                    if (!session.Parameters.IsGroupingAdditionalControls || !VRLightControlType.AdditionalControls.HasFlag(control.ControlType))
                     {
                         menu = mainMenu;
                     }
@@ -249,8 +249,8 @@ namespace io.github.azukimochi
                     {
                         new VRCExpressionsMenu.Control
                         {
-                            name = "VR-Light", // Changed from Light Limit Changer
-                            icon = Icons.LLC,
+                            name = "VRLight", // Changed from Light Limit Changer
+                            icon = Icons.VRLight,
                             type = VRCExpressionsMenu.Control.ControlType.SubMenu,
                             subMenu = mainMenu,
                         },

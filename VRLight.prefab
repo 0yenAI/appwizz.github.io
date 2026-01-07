@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5369528776110213476}
   - component: {fileID: 2992164003499654213}
   m_Layer: 0
-  m_Name: Light Limit Changer
+  m_Name: VRLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

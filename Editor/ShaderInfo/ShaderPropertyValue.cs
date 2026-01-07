@@ -1,8 +1,8 @@
-﻿using System.Runtime.InteropServices;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     [StructLayout(LayoutKind.Explicit)]
 #pragma warning disable CS0660

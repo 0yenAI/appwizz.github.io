@@ -1,4 +1,4 @@
-﻿Shader "Hidden/LightLimitChanger/TextureBaker/Default"
+Shader "Hidden/VRLight/TextureBaker/Default"
 {
     Properties
     {

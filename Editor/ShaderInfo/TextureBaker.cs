@@ -1,9 +1,9 @@
-﻿using nadena.dev.ndmf;
+using nadena.dev.ndmf;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     public abstract class TextureBaker
     {
@@ -13,7 +13,7 @@ namespace io.github.azukimochi
 
         public virtual Color Color { get; set; } = Color.white;
 
-        protected LightLimitChangerObjectCache Cache { get; private set; }
+        protected VRLightObjectCache Cache { get; private set; }
 
         public abstract Texture2D Bake();
 
@@ -92,7 +92,7 @@ namespace io.github.azukimochi
             }
         }
 
-        public static T GetInstance<T>(LightLimitChangerObjectCache cache, bool forceReset = true) where T : TextureBaker, new()
+        public static T GetInstance<T>(VRLightObjectCache cache, bool forceReset = true) where T : TextureBaker, new()
         {
             var instance = TextureBakerCache<T>.Default;
             if (forceReset)

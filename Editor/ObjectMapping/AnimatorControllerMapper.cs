@@ -2,7 +2,7 @@
 // Copyright (c) 2022 anatawa12
 
 using System;
-using io.github.azukimochi;
+using pm.booth.appwizz.vrlight;
 using nadena.dev.ndmf;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -15,10 +15,10 @@ namespace Anatawa12.AvatarOptimizer
     {
         //private readonly AnimationObjectMapper _mapping;
         //private readonly Dictionary<Object, Object> _cache = new Dictionary<Object, Object>();
-        private readonly LightLimitChangerObjectCache _cache;
+        private readonly VRLightObjectCache _cache;
         private bool _mapped = false;
 
-        public AnimatorControllerMapper(LightLimitChangerObjectCache cache)
+        public AnimatorControllerMapper(VRLightObjectCache cache)
         {
             _cache = cache;
         }
@@ -121,7 +121,7 @@ namespace Anatawa12.AvatarOptimizer
             if (original == null) return null;
 
             // We want to avoid trying to copy assets not part of the animation system (eg - textures, meshes,
-            // MonoScripts...), so check for the types we care about here
+            // MonoScripts..), so check for the types we care about here
             switch (original)
             {
                 // Any object referenced by an animator that we intend to mutate needs to be listed here.

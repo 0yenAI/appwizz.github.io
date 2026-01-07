@@ -6,7 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     internal static class Utils
     {
@@ -133,7 +133,7 @@ namespace io.github.azukimochi
             return result != null;
         }
 
-        public static T AddTo<T>(this T obj, LightLimitChangerObjectCache cache) where T : Object
+        public static T AddTo<T>(this T obj, VRLightObjectCache cache) where T : Object
         {
             return cache.Register(obj);
         }
@@ -234,16 +234,11 @@ namespace io.github.azukimochi
             
             if (_titleCache == null)
             {
-                _titleCache = new GUIContent($"{LightLimitChanger.Title} {GetVersion()}");
+                _titleCache = new GUIContent($"{VRLight.Title} {GetVersion()}");
             }
             EditorGUILayout.LabelField(_titleCache, new GUIStyle(EditorStyles.label) { fontStyle = FontStyle.Bold, fontSize = 15});
             
             EditorGUILayout.Space(5);
-            EditorGUILayout.LabelField(Localization.S("outdated.title"), boldLabel);
-            using (new EditorGUILayout.VerticalScope(GUI.skin.box))
-            {
-                EditorGUILayout.LabelField(Localization.S("outdated.message"), GUILayout.Height(EditorGUIUtility.singleLineHeight * 2.5f));
-            }
             EditorGUILayout.Space(5);
             
             var changeLog = new GUIContent(Localization.G("label.changelog"));
@@ -251,8 +246,8 @@ namespace io.github.azukimochi
             {
                 if (foldout.IsOpen)
                 {
-                    DrawWebButton(Localization.S("link.document.changelog"), "https://azukimochi.github.io/LLC-Docs/docs/changelog");
-                    DrawWebButton("X|Twitter", "https://twitter.com/search?q=%23VR_Light%20OR%20from%3Aazukimochi25%20%23LightLimitChanger&src=typed_query&f=live");
+                    DrawWebButton(Localization.S("link.document.changelog"), "https://appwizz.booth.pm/");
+                    DrawWebButton("X", "https://x.com/DrKai78753");
                 }
             }
         }
@@ -264,8 +259,8 @@ namespace io.github.azukimochi
             {
                 if (foldout.IsOpen)
                 {
-                    DrawWebButton(Localization.S("link.document.recommend"), "https://azukimochi.github.io/LLC-Docs/docs/tutorial/howtouse-recommend");
-                    DrawWebButton(Localization.S("link.document.description"), "https://azukimochi.github.io/LLC-Docs/docs/discription/disc_param");
+                    DrawWebButton(Localization.S("link.document.recommend"), "https://appwizz.booth.pm/");
+                    DrawWebButton(Localization.S("link.document.description"), "https://appwizz.booth.pm/");
                 }
             }
         }

@@ -1,14 +1,14 @@
-﻿using System.Linq;
+using System.Linq;
 using nadena.dev.ndmf;
 using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     partial class Passes
     {
-        internal sealed class GenerateAdditionalControlPass : LightLimitChangerBasePass<GenerateAdditionalControlPass>
+        internal sealed class GenerateAdditionalControlPass : VRLightBasePass<GenerateAdditionalControlPass>
         {
-            protected override void Execute(BuildContext context, Session session, LightLimitChangerObjectCache cache)
+            protected override void Execute(BuildContext context, Session session, VRLightObjectCache cache)
             {
                 foreach (var material in cache.MappedObjects.Select(x => x as Material).Where(x => x != null).ToArray())
                 {

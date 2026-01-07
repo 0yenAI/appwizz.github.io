@@ -1,4 +1,4 @@
-﻿namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     internal readonly struct HashCode
     {

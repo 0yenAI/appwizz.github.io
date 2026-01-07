@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     partial class ShaderInfo
     {
@@ -36,6 +36,10 @@ namespace io.github.azukimochi
             public const string _RimLightStrength = "_RimLightStrength";
             public const string _MatCapStrength = "_MatCapStrength";
             public const string _OutlineWidth = "_OutlineWidth";
+            public const string _BacklightStrength = "_BacklightStrength";
+            public const string _BacklightMainStrength = "_BacklightMainStrength";
+            public const string _ShadowBorder = "_ShadowBorder";
+            public const string _ShadowBlur = "_ShadowBlur";
 
             private const int RotationCurveSamplingSteps = 16;
 
@@ -72,12 +76,12 @@ namespace io.github.azukimochi
                 public static readonly Vector4 LightDirectionOverride = new Vector4(0, 0, 0, 0); 
             }
 
-            public override bool TryNormalizeMaterial(Material material, LightLimitChangerObjectCache cache)
+            public override bool TryNormalizeMaterial(Material material, VRLightObjectCache cache)
             {
                 var textureBaker = TextureBaker.GetInstance<LilToonTextureBaker>(cache);
 
                 bool bakeProcessed = false;
-                var skipOptions = material.GetTag("LLC_TEXTUREBAKE_SKIP_OPTIONS", false, "").Split(';');
+                var skipOptions = material.GetTag("VRLight_TEXTUREBAKE_SKIP_OPTIONS", false, "").Split(';');
 
                 if (!skipOptions.Contains("lilMainTex", StringComparer.OrdinalIgnoreCase))
                     bakeProcessed |= BakeMainTex(material, cache, textureBaker);
@@ -89,7 +93,7 @@ namespace io.github.azukimochi
                 return bakeProcessed;
             }
 
-            private bool BakeMainTex(Material material, LightLimitChangerObjectCache cache, LilToonTextureBaker textureBaker)
+            private bool BakeMainTex(Material material, VRLightObjectCache cache, LilToonTextureBaker textureBaker)
             {
                 bool bakeFlag = false;
                 bool isColorAdjusted = false;
@@ -142,7 +146,7 @@ namespace io.github.azukimochi
                 return bakeFlag;
             }
 
-            private bool Bake2ndOr3rdTex(Material material, LightLimitChangerObjectCache cache, LilToonTextureBaker textureBaker, (int Texture, int Color) propertyIds, Color defaultColor)
+            private bool Bake2ndOr3rdTex(Material material, VRLightObjectCache cache, LilToonTextureBaker textureBaker, (int Texture, int Color) propertyIds, Color defaultColor)
             {
                 if (!material.HasProperty(propertyIds.Texture))
                     return false;
@@ -189,47 +193,47 @@ namespace io.github.azukimochi
 
             public override void SetControlAnimation(in ControlAnimationContainer container, in ControlAnimationParameters parameters)
             {
-                var skipOptions = parameters.Materials.Where(x => x != null).Select(x => x.GetTag("LLC_ANIMATION_SKIP_OPTIONS", false, null)).Where(x => !string.IsNullOrEmpty(x)).SelectMany(x => x.Split(';')).ToArray();
+                var skipOptions = parameters.Materials.Where(x => x != null).Select(x => x.GetTag("VRLight_ANIMATION_SKIP_OPTIONS", false, null)).Where(x => !string.IsNullOrEmpty(x)).SelectMany(x => x.Split(';')).ToArray();
 
-                if (container.ControlType.HasFlag(LightLimitControlType.LightMin) && !skipOptions.Contains("lilLightMin", StringComparer.OrdinalIgnoreCase))
+                if (container.ControlType.HasFlag(VRLightControlType.LightMin) && !skipOptions.Contains("lilLightMin", StringComparer.OrdinalIgnoreCase))
                 {
                     container.Default.SetParameterAnimation(parameters, _LightMinLimit, parameters.DefaultMinLightValue);
                     container.Control.SetParameterAnimation(parameters, _LightMinLimit, parameters.MinLightValue, parameters.MaxLightValue);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.LightMax) && !skipOptions.Contains("lilLightMax", StringComparer.OrdinalIgnoreCase))
+                if (container.ControlType.HasFlag(VRLightControlType.LightMax) && !skipOptions.Contains("lilLightMax", StringComparer.OrdinalIgnoreCase))
                 {
                     container.Default.SetParameterAnimation(parameters, _LightMaxLimit, parameters.DefaultMaxLightValue);
                     container.Control.SetParameterAnimation(parameters, _LightMaxLimit, parameters.MinLightValue, parameters.MaxLightValue);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.Hue | LightLimitControlType.Saturation | LightLimitControlType.Value | LightLimitControlType.Gamma))
+                if (container.ControlType.HasFlag(VRLightControlType.Hue | VRLightControlType.Saturation | VRLightControlType.Value | VRLightControlType.Gamma))
                 {
                     container.Default.SetParameterAnimation(parameters, _MainTexHSVG, DefaultParameters.MainTexHSVG);
                     
-                    if (container.ControlType.HasFlag(LightLimitControlType.Hue))
+                    if (container.ControlType.HasFlag(VRLightControlType.Hue))
                         container.Control.SetParameterAnimation(parameters, $"{_MainTexHSVG}.x", 0, 1);
-                    if (container.ControlType.HasFlag(LightLimitControlType.Saturation))
+                    if (container.ControlType.HasFlag(VRLightControlType.Saturation))
                         container.Control.SetParameterAnimation(parameters, $"{_MainTexHSVG}.y", 0, 2);
-                    if (container.ControlType.HasFlag(LightLimitControlType.Value))
+                    if (container.ControlType.HasFlag(VRLightControlType.Value))
                         container.Control.SetParameterAnimation(parameters, $"{_MainTexHSVG}.z", 0, 2);
-                    if (container.ControlType.HasFlag(LightLimitControlType.Gamma))
+                    if (container.ControlType.HasFlag(VRLightControlType.Gamma))
                         container.Control.SetParameterAnimation(parameters, $"{_MainTexHSVG}.w", 0, 2);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.Monochrome) && !skipOptions.Contains("lilMonochrome", StringComparer.OrdinalIgnoreCase))
+                if (container.ControlType.HasFlag(VRLightControlType.Monochrome) && !skipOptions.Contains("lilMonochrome", StringComparer.OrdinalIgnoreCase))
                 {
                     container.Default.SetParameterAnimation(parameters, _MonochromeLighting, parameters.DefaultMonochromeLightingValue);
                     container.Control.SetParameterAnimation(parameters, _MonochromeLighting, 0, 1);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.Unlit) && !skipOptions.Contains("lilUnlit", StringComparer.OrdinalIgnoreCase))
+                if (container.ControlType.HasFlag(VRLightControlType.Unlit) && !skipOptions.Contains("lilUnlit", StringComparer.OrdinalIgnoreCase))
                 {
                     container.Default.SetParameterAnimation(parameters, _AsUnlit, 0);
                     container.Control.SetParameterAnimation(parameters, _AsUnlit, 0, 1);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.Emission) && !skipOptions.Contains("lilEmission", StringComparer.OrdinalIgnoreCase))
+                if (container.ControlType.HasFlag(VRLightControlType.Emission) && !skipOptions.Contains("lilEmission", StringComparer.OrdinalIgnoreCase))
                 {
                     container.Default.SetParameterAnimation(parameters, _EmissionBlend, 1);
                     container.Default.SetParameterAnimation(parameters, _Emission2ndBlend, 1);
@@ -238,7 +242,7 @@ namespace io.github.azukimochi
                     container.Control.SetParameterAnimation(parameters, _Emission2ndBlend, 0, 1);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.ColorTemperature) && !skipOptions.Contains("lilColorTemp", StringComparer.OrdinalIgnoreCase))
+                if (container.ControlType.HasFlag(VRLightControlType.ColorTemperature) && !skipOptions.Contains("lilColorTemp", StringComparer.OrdinalIgnoreCase))
                 {
                     if (!skipOptions.Contains("lilColorTempMainTex", StringComparer.OrdinalIgnoreCase))
                     {
@@ -259,25 +263,25 @@ namespace io.github.azukimochi
                     }
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.ShadowEnv))
+                if (container.ControlType.HasFlag(VRLightControlType.ShadowEnv))
                 {
                     container.Default.SetParameterAnimation(parameters, _ShadowEnvStrength, 0);
                     container.Control.SetParameterAnimation(parameters, _ShadowEnvStrength, 0, 1);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.VertexLight))
+                if (container.ControlType.HasFlag(VRLightControlType.VertexLight))
                 {
                     container.Default.SetParameterAnimation(parameters, _VertexLightStrength, 1);
                     container.Control.SetParameterAnimation(parameters, _VertexLightStrength, 0, 1);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.DistanceFade))
+                if (container.ControlType.HasFlag(VRLightControlType.DistanceFade))
                 {
                     container.Default.SetParameterAnimation(parameters, _DistanceFade, 0);
                     container.Control.SetParameterAnimation(parameters, _DistanceFade, 0, 1);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.LightDirection))
+                if (container.ControlType.HasFlag(VRLightControlType.LightDirection))
                 {
                     container.Default.SetParameterAnimation(parameters, _LightDirectionOverride, DefaultParameters.LightDirectionOverride);
 
@@ -301,20 +305,20 @@ namespace io.github.azukimochi
                 }
 
                 // New Features Implementation
-                if (container.ControlType.HasFlag(LightLimitControlType.RimLight))
+                if (container.ControlType.HasFlag(VRLightControlType.RimLight))
                 {
                     // lilToon RimLight Strength is 0-1 usually, but can be higher. 0-2 range is safe.
                     container.Default.SetParameterAnimation(parameters, _RimLightStrength, 1.0f); // Default assuming 1
                     container.Control.SetParameterAnimation(parameters, _RimLightStrength, 0, 2);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.MatCap))
+                if (container.ControlType.HasFlag(VRLightControlType.MatCap))
                 {
                     container.Default.SetParameterAnimation(parameters, _MatCapStrength, 1.0f);
                     container.Control.SetParameterAnimation(parameters, _MatCapStrength, 0, 2);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.Outline))
+                if (container.ControlType.HasFlag(VRLightControlType.Outline))
                 {
                     // Outline Width is percentage (0-100) or 0-1 depending on shader setup, usually a small float. 
                     // Let's assume user wants to scale existing width. 
@@ -322,6 +326,31 @@ namespace io.github.azukimochi
                     // lilToon _OutlineWidth is in arbitrary units. Let's provide 0 to 1.0 range.
                     container.Default.SetParameterAnimation(parameters, _OutlineWidth, 0.05f); 
                     container.Control.SetParameterAnimation(parameters, _OutlineWidth, 0, 0.5f); // 0.5 is quite thick
+                }
+
+                if (container.ControlType.HasFlag(VRLightControlType.Backlight))
+                {
+                    container.Default.SetParameterAnimation(parameters, _BacklightStrength, 1.0f);
+                    container.Control.SetParameterAnimation(parameters, _BacklightStrength, 0, 5.0f); // Allow boost
+                }
+
+                if (container.ControlType.HasFlag(VRLightControlType.ShadowBorder))
+                {
+                    container.Default.SetParameterAnimation(parameters, _ShadowBorder, 0.5f);
+                    container.Control.SetParameterAnimation(parameters, _ShadowBorder, 0, 1.0f);
+                }
+
+                if (container.ControlType.HasFlag(VRLightControlType.ShadowBlur))
+                {
+                    container.Default.SetParameterAnimation(parameters, _ShadowBlur, 0.1f);
+                    container.Control.SetParameterAnimation(parameters, _ShadowBlur, 0, 1.0f);
+                }
+
+                if (container.ControlType.HasFlag(VRLightControlType.MainColorCorrection))
+                {
+                    // As per docs, Main Color Strength is often associated with Backlight Main Strength in lilToon context
+                    container.Default.SetParameterAnimation(parameters, _BacklightMainStrength, 1.0f);
+                    container.Control.SetParameterAnimation(parameters, _BacklightMainStrength, 0, 5.0f);
                 }
             }
 

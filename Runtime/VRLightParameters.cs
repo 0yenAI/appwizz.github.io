@@ -1,10 +1,10 @@
 using System;
 using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     [Serializable]
-    public class LightLimitChangerParameters
+    public class VRLightParameters
     {
         public bool IsDefaultUse  = false;
         public bool IsValueSave = false;
@@ -49,6 +49,10 @@ namespace io.github.azukimochi
         public bool AllowMatCapControl = false;
         public bool AllowOutlineControl = false;
         public bool AllowLocalLightControl = false;
+        public bool AllowBacklightControl = false;
+        public bool AllowShadowBorderControl = false;
+        public bool AllowShadowBlurControl = false;
+        public bool AllowMainColorCorrection = false;
         public bool AllowAFKControl = false; // AFK Darken Mode
 
         public bool AddResetButton = false;
@@ -103,6 +107,18 @@ namespace io.github.azukimochi
 
         [Range(0,1)]
         public float InitialLocalLightControlValue = 0.0f;
+
+        [Range(0,1)]
+        public float InitialBacklightControlValue = 0.5f;
+
+        [Range(0,1)]
+        public float InitialShadowBorderControlValue = 0.5f;
+
+        [Range(0,1)]
+        public float InitialShadowBlurControlValue = 0.5f;
+
+        [Range(0,1)]
+        public float InitialMainColorCorrectionControlValue = 0.5f;
         
         public bool IsSeparateLightControl = false;
 

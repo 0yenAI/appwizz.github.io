@@ -1,11 +1,11 @@
-﻿using UnityEditor;
+using UnityEditor;
 using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     internal static class Icons
     {
-        public static Texture2D LLC => FromGUID("09c1f5650f9952f49a0fbb551e64dcad");
+        public static Texture2D VRLight => FromGUID("09c1f5650f9952f49a0fbb551e64dcad");
         public static Texture2D Enable => FromGUID("94e101a18f0647c448df7fc3193aa474");
         public static Texture2D Light => FromGUID("68c823f3911f5eb4692149fa6c48fa78");
         public static Texture2D Light_Min => FromGUID("52c2f1b2f7851494d8811a5e125e1eca");

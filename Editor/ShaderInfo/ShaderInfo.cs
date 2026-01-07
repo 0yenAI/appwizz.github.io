@@ -4,7 +4,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     [InitializeOnLoad]
     internal abstract partial class ShaderInfo
@@ -75,13 +75,13 @@ namespace io.github.azukimochi
 
         public int ShaderType { get; private set; }
 
-        public abstract bool TryNormalizeMaterial(Material material, LightLimitChangerObjectCache cache);
+        public abstract bool TryNormalizeMaterial(Material material, VRLightObjectCache cache);
 
         public abstract bool IsTargetShader(Shader shader);
 
         public abstract void SetControlAnimation(in ControlAnimationContainer container, in ControlAnimationParameters parameters);
 
-        public virtual void AdditionalControl(Material material, in LightLimitChangerParameters parameters) { }
+        public virtual void AdditionalControl(Material material, in VRLightParameters parameters) { }
 
         public virtual bool TryGetLightMinMaxValue(Material material, out float min, out float max)
         {

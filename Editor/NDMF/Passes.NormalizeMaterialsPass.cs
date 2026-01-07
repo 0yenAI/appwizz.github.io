@@ -1,14 +1,14 @@
-﻿using System.Linq;
+using System.Linq;
 using nadena.dev.ndmf;
 using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     partial class Passes
     {
-        internal sealed class NormalizeMaterialsPass : LightLimitChangerBasePass<NormalizeMaterialsPass>
+        internal sealed class NormalizeMaterialsPass : VRLightBasePass<NormalizeMaterialsPass>
         {
-            protected override void Execute(BuildContext context, Session session, LightLimitChangerObjectCache cache)
+            protected override void Execute(BuildContext context, Session session, VRLightObjectCache cache)
             {
                 if (!session.Parameters.AllowColorTempControl && !session.Parameters.AllowSaturationControl)
                     return;

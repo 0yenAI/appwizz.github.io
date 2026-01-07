@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection.Emit;
@@ -6,7 +6,7 @@ using nadena.dev.ndmf;
 using UnityEngine;
 using UnityEditor;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     partial class ShaderInfo
     {
@@ -61,7 +61,7 @@ namespace io.github.azukimochi
             private const string Flag_IsAnimated = "1";
             private static readonly Material[] singleMaterialArray = new Material[1];
 
-            public override bool TryNormalizeMaterial(Material material, LightLimitChangerObjectCache cache)
+            public override bool TryNormalizeMaterial(Material material, VRLightObjectCache cache)
             {
                 var textureBaker = TextureBaker.GetInstance<PoiyomiTextureBaker>(cache);
                 bool result = false;
@@ -163,13 +163,13 @@ namespace io.github.azukimochi
 
             public override void SetControlAnimation(in ControlAnimationContainer container, in ControlAnimationParameters parameters)
             {
-                if (container.ControlType.HasFlag(LightLimitControlType.LightMin))
+                if (container.ControlType.HasFlag(VRLightControlType.LightMin))
                 {
                     container.Default.SetParameterAnimation(parameters, _LightingMinLightBrightness, parameters.DefaultMinLightValue);
                     container.Control.SetParameterAnimation(parameters, _LightingMinLightBrightness, parameters.MinLightValue, parameters.MaxLightValue);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.LightMax))
+                if (container.ControlType.HasFlag(VRLightControlType.LightMax))
                 {
                     container.Default.SetParameterAnimation(parameters, _LightingCap, parameters.DefaultMaxLightValue);
                     container.Default.SetParameterAnimation(parameters, _LightingAdditiveLimit, parameters.DefaultMaxLightValue);
@@ -177,13 +177,13 @@ namespace io.github.azukimochi
                     container.Control.SetParameterAnimation(parameters, _LightingAdditiveLimit, parameters.MinLightValue, parameters.MaxLightValue);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.Saturation))
+                if (container.ControlType.HasFlag(VRLightControlType.Saturation))
                 {
                     container.Default.SetParameterAnimation(parameters, _Saturation, DefaultParameters.Saturation);
                     container.Control.SetParameterAnimation(parameters, _Saturation, -1, 1);
                 }
 
-                if (container.ControlType.HasFlag(LightLimitControlType.ColorTemperature))
+                if (container.ControlType.HasFlag(VRLightControlType.ColorTemperature))
                 {
                     container.Default.SetParameterAnimation(parameters, _Color, DefaultParameters.Color);
                     container.Control.SetColorTempertureAnimation(parameters, _Color, DefaultParameters.Color);
@@ -191,7 +191,7 @@ namespace io.github.azukimochi
                     container.Default.SetParameterAnimation(parameters, _DissolveTextureColor, DefaultParameters.Color);
                     container.Control.SetColorTempertureAnimation(parameters, _DissolveTextureColor, DefaultParameters.Color);
                 }
-                if (container.ControlType.HasFlag(LightLimitControlType.Monochrome))
+                if (container.ControlType.HasFlag(VRLightControlType.Monochrome))
                 {
                     container.Default.SetParameterAnimation(parameters, _MonochromeLighting, parameters.DefaultMonochromeLightingValue);
                     container.Control.SetParameterAnimation(parameters, _MonochromeLighting, 0, 1);
@@ -200,7 +200,7 @@ namespace io.github.azukimochi
                 }
             }
 
-            public override void AdditionalControl(Material material, in LightLimitChangerParameters parameters)
+            public override void AdditionalControl(Material material, in VRLightParameters parameters)
             {
                 material.SetOverrideTag($"{_LightingCap}{Animated_Suffix}", Flag_IsAnimated);
                 material.SetOverrideTag($"{_LightingAdditiveLimit}{Animated_Suffix}", Flag_IsAnimated);

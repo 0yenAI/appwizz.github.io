@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     [Serializable]
     public struct TargetShaders

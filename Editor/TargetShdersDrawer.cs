@@ -1,7 +1,7 @@
-﻿using UnityEditor;
+using UnityEditor;
 using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     [CustomPropertyDrawer(typeof(TargetShaders))]
     internal sealed class TargetShadersEditor : PropertyDrawer

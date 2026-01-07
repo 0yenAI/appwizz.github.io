@@ -3,14 +3,14 @@ using System.Collections.Immutable;
 using nadena.dev.ndmf;
 using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
-    [ParameterProviderFor(typeof(LightLimitChangerSettings))]
+    [ParameterProviderFor(typeof(VRLightSettings))]
     internal sealed class ParameterProvider : IParameterProvider
     {
-        private LightLimitChangerSettings instance;
+        private VRLightSettings instance;
 
-        public ParameterProvider(LightLimitChangerSettings instance) => this.instance = instance;
+        public ParameterProvider(VRLightSettings instance) => this.instance = instance;
 
         public IEnumerable<ProvidedParameter> GetSuppliedParameters(BuildContext context = null)
         {

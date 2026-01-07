@@ -1,15 +1,15 @@
-﻿using Anatawa12.AvatarOptimizer;
+using Anatawa12.AvatarOptimizer;
 using nadena.dev.ndmf;
 using UnityEditor;
 using UnityEngine;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     partial class Passes
     {
-        internal sealed class CloningMaterialsPass : LightLimitChangerBasePass<CloningMaterialsPass>
+        internal sealed class CloningMaterialsPass : VRLightBasePass<CloningMaterialsPass>
         {
-            protected override void Execute(BuildContext context, Session session, LightLimitChangerObjectCache cache)
+            protected override void Execute(BuildContext context, Session session, VRLightObjectCache cache)
             {
                 var components = context.AvatarRootObject.GetComponentsInChildren<Component>(true);
                 var mapper = new AnimatorControllerMapper(cache);

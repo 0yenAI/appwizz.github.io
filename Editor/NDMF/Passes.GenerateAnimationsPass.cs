@@ -147,8 +147,10 @@ namespace pm.booth.appwizz.vrlight
                             if (AnimationUtility.GetCurveBindings(container.Control).Length == 0 &&
                                 AnimationUtility.GetObjectReferenceCurveBindings(container.Control).Length == 0)
                             {
-                                session.TargetControl &= ~container.ControlType;
-                                continue;
+                                // Instead of removing the control (which hides the menu), we add a dummy animation.
+                                // This ensures the menu item appears even if unsupported, matching user expectations,
+                                // while preventing the "Sequence contains no elements" crash.
+                                container.Control.SetCurve("", typeof(Transform), "m_LocalScale.x", Utils.Animation.Constant(1));
                             }
 
                             container.AddTo(cache);

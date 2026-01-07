@@ -1,5 +1,5 @@
 {
-  "name": "io.github.azukimochi.vr-light",
+  "name": "pm.booth.appwiz.vrlight",
   "version": "1.0.0",
   "license": "All rights reserved by Kai AppWizz",
   "unity": "2020.3",
@@ -13,8 +13,8 @@
   "legacyFolders": {
     "Assets/LightLimitChangerForMA": "d16480667da21494ebcd863403b37688"
   },
-  "documentationUrl": "https://azukimochi.github.io/LLC-Docs/",
-  "changelogUrl": "https://azukimochi.github.io/LLC-Docs/docs/changelog",
+  "documentationUrl": "https://github.com/0yenAI/VRLight",
+  "changelogUrl": "https://github.com/0yenAI/VRLight",
   "author": {
     "name": "Kai AppWizz",
     "email": "appa@wizz.com",

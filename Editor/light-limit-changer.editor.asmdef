@@ -1,9 +1,9 @@
 {
-    "name": "io.github.azukimochi.vr-light.editor",
+    "name": "pm.booth.appwiz.vrlight.editor",
     "rootNamespace": "",
     "references": [
         "nadena.dev.modular-avatar.core",
-        "io.github.azukimochi.vr-light",
+        "pm.booth.appwiz.vrlight",
         "nadena.dev.modular-avatar.core.editor",
         "nadena.dev.ndmf",
         "nadena.dev.ndmf.runtime",

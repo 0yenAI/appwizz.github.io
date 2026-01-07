@@ -9,7 +9,7 @@ namespace io.github.azukimochi
 {
     internal static class Localization
     {
-        private const string PreferenceKey = "io.github.azukimochi.vr-light.lang";
+        private const string PreferenceKey = "pm.booth.appwiz.vrlight.lang";
         private static int _SelectedLanguage = EditorPrefs.GetInt(PreferenceKey, 1);
         private static readonly GUIContent[] _SupportedLanguages = new GUIContent[]
         {

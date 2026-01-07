@@ -8,7 +8,7 @@ namespace io.github.azukimochi
 {
     internal sealed class PluginDefinition : Plugin<PluginDefinition>
     {
-        public override string QualifiedName => "io.github.azukimochi.vr-light"; // Keep internal ID compatible if needed, but updated package name implies we can update this too if it matches package.json name. Using new package name.
+        public override string QualifiedName => "pm.booth.appwiz.vrlight";
         
         public override string DisplayName => "VR-Light";
 

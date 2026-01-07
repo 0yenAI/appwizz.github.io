@@ -313,11 +313,14 @@ namespace pm.booth.appwizz.vrlight
 
         private void DrawInitialValueField(GUIContent label, SerializedProperty property, SerializedProperty allowProperty)
         {
+            using (new EditorGUILayout.HorizontalScope())
+            {
                 EditorGUILayout.Space(10);
                 EditorGUILayout.LabelField(label, GUILayout.MaxWidth(100.0f), GUILayout.ExpandWidth(false));
                 EditorGUI.BeginDisabledGroup(allowProperty.boolValue == false);
                 EditorGUILayout.PropertyField(property, GUIContent.none);
                 EditorGUI.EndDisabledGroup();
+            }
 
                 if (allowProperty.boolValue)
                 {
@@ -360,7 +363,7 @@ namespace pm.booth.appwizz.vrlight
                        }
                    }
                 }
-            }
+                }
         }
     }
 }

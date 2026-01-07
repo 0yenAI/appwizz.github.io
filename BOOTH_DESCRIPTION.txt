@@ -43,7 +43,8 @@ Modular Avatar対応、非破壊導入。ポン置きでスグ使えます。
 ・lilToon Shader
 
 ■ ライセンス
-All rights reserved by Kai AppaWizz
-本ツールの著作権は Kai AppaWizz に帰属します。
+MIT License
+Copyright (c) 2023 Azukimochi, 2026 Kai AppaWizz
+本ツールのライセンスは MIT License に準拠します。
 
 ※ lilToon以外のシェーダーでは動作しませんのでご注意ください。

@@ -37,7 +37,7 @@ Modular Avatar 対応により、アバターにドラッグ＆ドロップす�
 *   **自撮りライトの負荷**: 周囲への負荷を考慮し、デフォルトではOFFになっています。必要な時だけONにしてください。
 
 ### 📄 ライセンス
-All rights reserved by Kai AppaWizz
+MIT License - Copyright (c) 2023 Azukimochi, 2026 Kai AppaWizz
 
 ### 🔗 リンク
 *   [詳細ドキュメント](https://azukimochi.github.io/LLC-Docs/)

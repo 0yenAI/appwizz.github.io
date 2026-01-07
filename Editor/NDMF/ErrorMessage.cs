@@ -14,13 +14,11 @@ namespace io.github.azukimochi
 
             TitleKey = titleKey;
             Severity = severity;
+            // Use only en-US to bypass NDMF's automatic font loading for CJK, 
+            // relying on Unity's default font fallback instead.
             Localizer = new Localizer("en-US", () => new List<(string, Func<string, string>)>
             {
-                ("en-US", key => Localization.S(key, 0)),
-                ("ja-JP", key => Localization.S(key, 1)),
-                ("zh-Hant", key => Localization.S(key, 2)),
-                ("zh-Hans", key => Localization.S(key, 3)),
-                ("ko-KR", key => Localization.S(key, 4))
+                ("en-US", key => Localization.S(key)),
             });
         }
         public ErrorMessage(string titleKey, string hintKey, ErrorSeverity severity)
@@ -30,11 +28,7 @@ namespace io.github.azukimochi
             HintKey = hintKey;
             Localizer = new Localizer("en-US", () => new List<(string, Func<string, string>)>
             {
-                ("en-US", key => Localization.S(key, 0)),
-                ("ja-JP", key => Localization.S(key, 1)),
-                ("zh-Hant", key => Localization.S(key, 2)),
-                ("zh-Hans", key => Localization.S(key, 3)),
-                ("ko-KR", key => Localization.S(key, 4))
+                ("en-US", key => Localization.S(key)),
             });
         }
         public override Localizer Localizer { get; }

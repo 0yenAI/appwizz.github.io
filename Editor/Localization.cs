@@ -3,13 +3,13 @@ using System.Runtime.CompilerServices;
 using UnityEditor;
 using UnityEngine;
 
-[assembly: InternalsVisibleTo("io.github.azukimochi.vr-light.editor.tests")]
+[assembly: InternalsVisibleTo("pm.booth.appwizz.VRLight.editor.tests")]
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     internal static class Localization
     {
-        private const string PreferenceKey = "pm.booth.appwiz.vrlight.lang";
+        private const string PreferenceKey = "pm.booth.appwizz.vrlight.lang";
         private static int _SelectedLanguage = EditorPrefs.GetInt(PreferenceKey, 1);
         private static readonly GUIContent[] _SupportedLanguages = new GUIContent[]
         {
@@ -170,6 +170,10 @@ namespace io.github.azukimochi
             { "label.matcap", new [] { "MatCap Strength", "MatCap強度", "MatCap 強度", "MatCap 强度", "MatCap 강도" } },
             { "label.outline", new [] { "Outline Width", "輪郭線の太さ", "輪廓線寬度", "轮廓线宽度", "외곽선 두께" } },
             { "label.local_light", new [] { "Local Light Intensity", "ローカルライト強度", "自身光源強度", "自身光源强度", "로컬 라이트 강도" } },
+            { "label.backlight", new [] { "Backlight Strength", "逆光ライトの強さ", "逆光強度", "逆光强度", "역광 강도" } },
+            { "label.shadow_border", new [] { "Shadow Border", "影の範囲 (Shadow Border)", "陰影邊緣", "阴影边缘", "그림자 경계" } },
+            { "label.shadow_blur", new [] { "Shadow Blur", "影のぼかし (Shadow Blur)", "陰影模糊", "阴影模糊", "그림자 흐림" } },
+            { "label.main_color_correction", new [] { "Main Color Strength", "メインカラーの強度", "主色強度", "主色强度", "메인 색상 강도" } },
 
             ///////////////////////////////////////////////////////
             // 情報　info
@@ -203,6 +207,36 @@ namespace io.github.azukimochi
             },
             {
                 "info.cancelled", new [] { "Cancelled", "キャンセルしました", "已取消", "已取消", "취소했습니다" }
+            },
+            {
+                "Window.info.error.already_setup", new [] { "VRLight is already setup for {0}.", "VRLightは既に {0} にセットアップされています。", "VRLight 已為 {0} 設置。", "VRLight 已为 {0} 设置。", "{0}에 이미 VRLight가 설정되어 있습니다." }
+            },
+            {
+                "Window.info.global_settings.save", new [] { "Save Global Settings", "グローバル設定を保存", "儲存全域設定", "保存全局设置", "글로벌 설정 저장" }
+            },
+            {
+                "Window.info.global_settings.save_message", new [] { "Do you want to save the current settings as global defaults?", "現在の設定をグローバルデフォルトとして保存しますか？", "您想將目前的設定儲存為全域預設值嗎？", "您想将目前的设置保存为全局默认设置吗？", "현재 설정을 글로벌 기본값으로 저장하시겠습니까?" }
+            },
+            {
+                "Window.info.choice.apply_save", new [] { "Save", "保存", "儲存", "保存", "저장" }
+            },
+            {
+                "Window.info.cancel", new [] { "Cancel", "キャンセル", "取消", "取消", "취소" }
+            },
+            {
+                "Window.info.global_settings.changed", new [] { "Global settings have been updated.", "グローバル設定が更新されました。", "全域設定已更新。", "全局设置已更新。", "글로벌 설정이 업데이트되었습니다." }
+            },
+            {
+                "Window.info.global_settings.update_available", new [] { "Apply latest global settings?", "最新のグローバル設定を適用しますか？", "套用最新的全域設定？", "应用最新的全局设置？", "최신 글로벌 설정을 적용하시겠습니까?" }
+            },
+            {
+                "Window.info.global_settings.title", new [] { "Update Settings", "設定の更新", "更新設定", "更新设置", "설정 업데이트" }
+            },
+            {
+                "Window.info.global_settings.message", new [] { "New global settings are available. Do you want to apply them?", "新しいグローバル設定が利用可能です。適用しますか？", "有新的全域設定可用。您要套用嗎？", "有新的全局设置可用。您要应用吗？", "새로운 글로벌 설정을 사용할 수 있습니다. 적용하시겠습니까?" }
+            },
+            {
+                "Window.info.choice.apply_load", new [] { "Apply", "適用", "套用", "应用", "적용" }
             },
             
             ///////////////////////////////////////////////////////
@@ -355,7 +389,9 @@ Quest용 빌드의 경우 Quest 셰이더가 지원되지 않으므로 이 오�
             { "ExpressionMenu.emission", new [] { "Emission", "エミッション", "自發光", "自发光", "발광" } },
             { "ExpressionMenu.Enable", new [] { "Enable", "有効", "啟用", "启用", "활성화" } },
             { "ExpressionMenu.reset", new [] { "Reset", "リセット", "重置", "重置", "초기화" } },
-            { "ExpressionMenu.Control", new [] { "Control", "コントロール", "控制", "控制", "추가 제어" } }
+            { "ExpressionMenu.Control", new [] { "Control", "コントロール", "控制", "控制", "추가 제어" } },
+            
+            { "warn.feature_not_supported", new [] { "This feature may not work because the avatar's shader does not support it.", "アバターのシェーダーがこの機能に対応していないため、機能しない可能性があります。", "此功能可能無法運作，因為 Avatar 的 Shader 不支援它。", "此功能可能无法运作，因为 Avatar 的 Shader 不支持它。", "아바타의 셰이더가 이 기능을 지원하지 않아 작동하지 않을 수 있습니다." } }
         };
 
         public static string S(string text, int? language = null)

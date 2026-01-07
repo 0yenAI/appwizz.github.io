@@ -8,15 +8,15 @@ using UnityEditor.Animations;
 using UnityEngine;
 using VRC.SDK3.Avatars.Components;
 
-namespace io.github.azukimochi
+namespace pm.booth.appwizz.vrlight
 {
     partial class Passes
     {
-        internal sealed class GenerateAnimationsPass : LightLimitChangerBasePass<GenerateAnimationsPass>
+        internal sealed class GenerateAnimationsPass : VRLightBasePass<GenerateAnimationsPass>
         {
-            protected override void Execute(BuildContext context, Session session, LightLimitChangerObjectCache cache) => Run(context.AvatarRootObject, session, cache);
+            protected override void Execute(BuildContext context, Session session, VRLightObjectCache cache) => Run(context.AvatarRootObject, session, cache);
 
-            internal static void Run(GameObject avatarRoot, Session session, LightLimitChangerObjectCache cache)
+            internal static void Run(GameObject avatarRoot, Session session, VRLightObjectCache cache)
             {
                 ReadOnlySpan<ControlAnimationContainer> animationContainers = session.Controls;
                 var parameters = session.Parameters;
@@ -42,7 +42,7 @@ namespace io.github.azukimochi
                     if (targetBone == null) 
                         targetBone = avatarRoot.transform;
 
-                    var lightObj = new GameObject("VR-Light Local").AddTo(cache);
+                    var lightObj = new GameObject("VRLight Local");
                     lightObj.transform.SetParent(targetBone, false);
                     
                     // Adjust position based on bone type
@@ -66,7 +66,7 @@ namespace io.github.azukimochi
 
                     foreach (ref readonly var container in animationContainers)
                     {
-                        if (container.ControlType == LightLimitControlType.LocalLight)
+                        if (container.ControlType == VRLightControlType.LocalLight)
                         {
                             container.Default.SetCurve(lightPath, typeof(Light), "m_Intensity", Utils.Animation.Constant(0));
                             container.Control.SetCurve(lightPath, typeof(Light), "m_Intensity", Utils.Animation.Linear(0, 1.0f));
@@ -141,6 +141,13 @@ namespace io.github.azukimochi
                 {
                     if (session.TargetControl.HasFlag(container.ControlType))
                     {
+                        if (AnimationUtility.GetCurveBindings(container.Control).Length == 0 &&
+                            AnimationUtility.GetObjectReferenceCurveBindings(container.Control).Length == 0)
+                        {
+                            session.TargetControl &= ~container.ControlType;
+                            continue;
+                        }
+
                         container.AddTo(cache);
                         var puppet = animationTree.AddRadialPuppet(container.AnimationName);
                         puppet.ParameterName = container.ParameterName;

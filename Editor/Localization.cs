@@ -143,6 +143,9 @@ namespace pm.booth.appwizz.vrlight
                 "label.unlit", new [] { "Unlit", "Unlit", "Unlit", "Unlit", "Unlit" }
             },
             {
+                "label.emission", new [] { "Emission", "エミッション", "自發光", "自发光", "발광" }
+            },
+            {
                 "label.apply_settings_avatar", new [] { "Set current settings as default and apply to other avatars", "現在の設定をデフォルトにして他のアバターに適用する", "將目前的設定設為預設值並套用至其他 Avatar", "将目前的设置作为默认设置并应用到其它 Avatar", "현재 설정을 기본값으로 설정하고 다른 아바타에 적용" }
             },
             { "label.apply_settings_project", new [] { "Apply to all Unity projects", "全てのUnityプロジェクトに適用する", "套用至全部 Unity 專案", "应用到所有 Unity 项目", "모든 Unity 프로젝트에 적용" }

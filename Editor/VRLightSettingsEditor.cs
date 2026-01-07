@@ -363,7 +363,6 @@ namespace pm.booth.appwizz.vrlight
                        }
                    }
                 }
-                }
         }
     }
 }

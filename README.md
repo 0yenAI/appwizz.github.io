@@ -13,7 +13,7 @@ Modular Avatar 対応により、アバターにドラッグ＆ドロップす�
 アクションメニューからリアルタイムに操作できます。
 
 #### 📸 自撮り・見栄え調整 (Basic)
-*   **明るさ調整 (Light Min/Max)**: ワールドが暗くても、アバターだけ明るく保ちます。
+*   **明るさ調整 (Light Min/Max)**: ワールドが暗くても, アバターだけ明るく保ちます。
 *   **自撮りライト (Local Light)**: 自分専用の照明を顔の前に展開。どこでもスタジオ撮影のようなライティングに。
 *   **光源の向き (Light Direction)**: **[New!]** 光が当たる方向を360度くるくる回せます。逆光も怖くない！
 *   **影の濃さ (Shadow Env)**: 顔に落ちる影の濃さを調整して、イラスト調（セルルック）にもリアル調にも。
@@ -37,8 +37,9 @@ Modular Avatar 対応により、アバターにドラッグ＆ドロップす�
 *   **自撮りライトの負荷**: 周囲への負荷を考慮し、デフォルトではOFFになっています。必要な時だけONにしてください。
 
 ### 📄 ライセンス
-MIT License - Copyright (c) 2023 Azukimochi, 2026 Kai AppaWizz
+All rights reserved by Kai AppWizz.
+(Based on LightLimitChangerForMA by Azukimochi - MIT License)
 
 ### 🔗 リンク
 *   [詳細ドキュメント](https://azukimochi.github.io/LLC-Docs/)
-*   [GitHub](https://github.com/Azukimochi/LightLimitChangerForMA)
+*   [GitHub](https://github.com/0yenAI/VRLight)

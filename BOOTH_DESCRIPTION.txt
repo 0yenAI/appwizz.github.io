@@ -1,4 +1,4 @@
-【lilToon専用】VR-Light - 自撮りが盛れる！高度ライティング制御ツール
+【lilToon専用】VR-Light v1.0 - 自撮りが盛れる！高度ライティング制御ツール
 
 「暗いワールドで写真映えしない…」
 「逆光で顔が真っ暗…」
@@ -19,7 +19,7 @@ Modular Avatar対応、非破壊導入。ポン置きでスグ使えます。
    影を薄くしてアニメ塗りっぽくしたり、逆に濃くしてリアルにしたり。その場の雰囲気に合わせて調整可能。
 
 4. 【色調補正 (Color/Hue/Sat)】
-   青白いワールドで顔色が悪く見える時も、「色温度」や「彩度」をいじれば健康的な肌色に。
+   青白いワールドで顔色が悪く見える時も、「色温度」や「彩度」をいいじれば健康的な肌色に。
 
 ■ 📦 導入は超かんたん！
 1. プレハブをアバターに入れる
@@ -43,8 +43,8 @@ Modular Avatar対応、非破壊導入。ポン置きでスグ使えます。
 ・lilToon Shader
 
 ■ ライセンス
-MIT License
-Copyright (c) 2023 Azukimochi, 2026 Kai AppaWizz
-本ツールのライセンスは MIT License に準拠します。
+All rights reserved by Kai AppWizz.
+本ツールの配布・改変・利用に関する権利は Kai AppWizz に帰属します。
+（本ツールは Azukimochi 氏の LightLimitChangerForMA (MIT License) をベースに改変されたものです。）
 
 ※ lilToon以外のシェーダーでは動作しませんのでご注意ください。

@@ -10,6 +10,11 @@
     "nadena.dev.modular-avatar": "^1.9.9",
     "nadena.dev.ndmf": "^1.4.0"
   },
+  "legacyFolders": {
+    "Assets/LightLimitChangerForMA": "d16480667da21494ebcd863403b37688"
+  },
+  "documentationUrl": "https://azukimochi.github.io/LLC-Docs/",
+  "changelogUrl": "https://azukimochi.github.io/LLC-Docs/docs/changelog",
   "author": {
     "name": "Kai AppWizz",
     "email": "appa@wizz.com",
@@ -19,7 +24,7 @@
     {
       "displayName": "Base Prefab",
       "description": "VR-Light base prefab for manual setup",
-      "path": "Runtime/VR-Light.prefab"
+      "path": "VR-Light.prefab"
     }
   ]
 }

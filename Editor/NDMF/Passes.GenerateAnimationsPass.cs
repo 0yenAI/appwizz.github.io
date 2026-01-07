@@ -14,9 +14,9 @@ namespace io.github.azukimochi
     {
         internal sealed class GenerateAnimationsPass : LightLimitChangerBasePass<GenerateAnimationsPass>
         {
-            protected override void Execute(BuildContext context, Session session, LightLimitChangerObjectCache cache) => Run(context, session, cache);
+            protected override void Execute(BuildContext context, Session session, LightLimitChangerObjectCache cache) => Run(context.AvatarRootObject, session, cache);
 
-            internal static void Run(BuildContext context, Session session, LightLimitChangerObjectCache cache)
+            internal static void Run(GameObject avatarRoot, Session session, LightLimitChangerObjectCache cache)
             {
                 ReadOnlySpan<ControlAnimationContainer> animationContainers = session.Controls;
                 var parameters = session.Parameters;
@@ -24,7 +24,7 @@ namespace io.github.azukimochi
                 // Local Light Generation Logic
                 if (parameters.AllowLocalLightControl)
                 {
-                    var animator = context.AvatarRootObject.GetComponent<Animator>();
+                    var animator = avatarRoot.GetComponent<Animator>();
                     Transform targetBone = null;
 
                     if (animator != null)
@@ -40,13 +40,13 @@ namespace io.github.azukimochi
                     }
 
                     if (targetBone == null) 
-                        targetBone = context.AvatarRootObject.transform;
+                        targetBone = avatarRoot.transform;
 
                     var lightObj = new GameObject("VR-Light Local").AddTo(cache);
                     lightObj.transform.SetParent(targetBone, false);
                     
                     // Adjust position based on bone type
-                    if (targetBone == context.AvatarRootObject.transform)
+                    if (targetBone == avatarRoot.transform)
                     {
                         lightObj.transform.localPosition = new Vector3(0, 1.6f, 0.5f);
                     }

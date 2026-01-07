@@ -48,9 +48,10 @@ namespace io.github.azukimochi
 
             var cache = new LightLimitChangerObjectCache() { Container = container };
             var settings = command.context as LightLimitChangerSettings;
+            var avatarRoot = settings.GetComponentInParent<VRCAvatarDescriptor>().gameObject;
             session.InitializeSession(settings, cache);
-            Passes.GenerateAnimationsPass.Run(session, cache);
-            Passes.FinalizePass.Run(settings.GetComponentInParent<VRCAvatarDescriptor>().gameObject, session, cache);
+            Passes.GenerateAnimationsPass.Run(avatarRoot, session, cache);
+            Passes.FinalizePass.Run(avatarRoot, session, cache);
             AssetDatabase.SaveAssets();
         }
 

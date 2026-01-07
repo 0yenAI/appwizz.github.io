@@ -1,6 +1,6 @@
-# VR-Light
+# VRLight
 
-**VR-Light** は、VRChatアバター向けに **lilToon** シェーダーの明るさや色調を、アクションメニューから直感的に操作できるツールです。
+**VRLight** は、VRChatアバター向けに **lilToon** シェーダーの明るさや色調を、アクションメニューから直感的に操作できるツールです。
 Modular Avatar 対応により、アバターにドラッグ＆ドロップするだけで導入完了。非破壊で安全です。
 
 ### ✨ こんな人におすすめ！
@@ -23,12 +23,15 @@ Modular Avatar 対応により、アバターにドラッグ＆ドロップす�
 *   **彩度 (Saturation) / 色相 (Hue)**: アバター全体の色味を調整。
 *   **ガンマ (Gamma) / 明度 (Value)**: 白飛びや黒つぶれを補正。
 *   **距離フェード (Distance Fade)**: カメラが近づくとアバターを透明にする（視界ジャック防止）。
+*   **輪郭線 (Outline)**: 輪郭線の太さを調整。
+*   **リムライト (Rim Light)**: エッジの発光感を強調。
+*   **MatCap**: 光沢感の強さを調整。
 *   **モノクロ化 / Unlit化**: 演出用。
 
 ### 🛠 導入方法
 
 1.  **VCC** で本パッケージをプロジェクトに追加。
-2.  アバターのルート（一番上）に、プレハブ `VR-Light` をドラッグ＆ドロップ。
+2.  アバターのルート（一番上）に、プレハブ `VRLight` をドラッグ＆ドロップ。
 3.  インスペクターの **"Apply Recommended Settings" (おすすめ設定を適用)** ボタンをポチッ！
 4.  アップロードするだけ！
 
@@ -38,8 +41,8 @@ Modular Avatar 対応により、アバターにドラッグ＆ドロップす�
 
 ### 📄 ライセンス
 All rights reserved by Kai AppWizz.
-(Based on LightLimitChangerForMA by Azukimochi - MIT License)
+(Based on VRLightForMA by Azukimochi - MIT License)
 
 ### 🔗 リンク
-*   [詳細ドキュメント](https://azukimochi.github.io/LLC-Docs/)
-*   [GitHub](https://github.com/0yenAI/VRLight)
+*   [詳細ドキュメント](https://appwizz.booth.pm/)
+*   [Booth](https://appwizz.booth.pm/)

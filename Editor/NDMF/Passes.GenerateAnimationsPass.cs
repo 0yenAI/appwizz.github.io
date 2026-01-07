@@ -5,6 +5,7 @@ using nadena.dev.modular_avatar.core;
 using nadena.dev.ndmf;
 using nadena.dev.ndmf.util;
 using UnityEditor.Animations;
+using UnityEditor;
 using UnityEngine;
 using VRC.SDK3.Avatars.Components;
 

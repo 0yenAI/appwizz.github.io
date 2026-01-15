@@ -1,4 +1,4 @@
-# VRLight
+# VRLight　ゔぃあーるらいと
 
 **VRLight** は、VRChatの世界でアバターを常に美しく見せるための、光と色のコントロールツールです。
 lilToonシェーダーに対応し、Modular Avatarで簡単に導入できます。
@@ -55,6 +55,18 @@ VRLightは、そうした**「環境による見え方の変化」を、あな�
 ### ⚠️ 注意事項
 *   **lilToon 専用**: PoiyomiやSunao等のシェーダーでは動作しません。
 *   **自撮りライトの負荷**: 周囲への負荷を考慮し、デフォルトではOFFになっています。必要な時だけONにしてください。
+
+### ❓ トラブルシューティング
+
+**Q. ビルド時に `VRCExpressionParameters has too many parameters defined` というエラーが出る**
+A. アバターのパラメータメモリ（Expression Parameters）が上限（256 bits）を超えています。
+VRLightは多機能なため、全ての機能をONにすると多くのパラメータを消費します。
+Modular Avatarの仕様上、他のギミックと合わせると上限を超えやすくなります。
+
+**対処法:**
+以下のいずれかの対応を行ってください。
+1.  **VRLightの機能を減らす**: アバター内の `VRLight` プレハブを選択し、インスペクターで**使わない機能のチェックを外してください**（例：Saturation, Monochrome, Shadow Borderなど）。
+2.  **他のギミックを減らす**: Modular Avatarで導入している**他の不要なギミックを削除**して、容量を空けてください。
 
 ### 📄 ライセンス
 All rights reserved by Kai AppWizz.

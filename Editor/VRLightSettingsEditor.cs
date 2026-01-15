@@ -141,6 +141,16 @@ namespace pm.booth.appwizz.vrlight
 
         public override void OnInspectorGUI()
         {
+            if (!VRLightActivationWindow.IsActivated())
+            {
+                EditorGUILayout.HelpBox("VRLight is not activated. Please restart Unity or check the activation window.", MessageType.Error);
+                if (GUILayout.Button("Open Activation Window"))
+                {
+                    VRLightActivationWindow.Open();
+                }
+                return;
+            }
+
             GUIStyle boldLabel = new GUIStyle(EditorStyles.label) { fontStyle = FontStyle.Bold, fontSize = 15};
             
             if (!IsWindowMode)

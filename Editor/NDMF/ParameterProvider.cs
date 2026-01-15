@@ -70,6 +70,14 @@ namespace pm.booth.appwizz.vrlight
                 yield return Parameter<float>(Passes.ParameterName_Outline);
             if (parameters.AllowLocalLightControl)
                 yield return Parameter<float>(Passes.ParameterName_LocalLight);
+            if (parameters.AllowBacklightControl)
+                yield return Parameter<float>(Passes.ParameterName_Backlight);
+            if (parameters.AllowShadowBorderControl)
+                yield return Parameter<float>(Passes.ParameterName_ShadowBorder);
+            if (parameters.AllowShadowBlurControl)
+                yield return Parameter<float>(Passes.ParameterName_ShadowBlur);
+            if (parameters.AllowMainColorCorrection)
+                yield return Parameter<float>(Passes.ParameterName_MainColorCorrection);
         }
 
         private ProvidedParameter Parameter<T>(string name, bool sync = true, ParameterNamespace @namespace = ParameterNamespace.Animator) 

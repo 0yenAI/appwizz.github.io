@@ -178,6 +178,8 @@ namespace pm.booth.appwizz.vrlight
             { "label.shadow_blur", new [] { "Shadow Blur", "影のぼかし (Shadow Blur)", "陰影模糊", "阴影模糊", "그림자 흐림" } },
             { "label.main_color_correction", new [] { "Main Color Strength", "メインカラーの強度", "主色強度", "主色强度", "메인 색상 강도" } },
 
+            { "error.conflict.llc_detected", new [] { "Light Limit Changer detected! VRLight is incompatible with Light Limit Changer. Please remove Light Limit Changer from your avatar before building.", "Light Limit Changer が検出されました！ VRLight は Light Limit Changer と競合します。ビルドする前に、Light Limit Changer をアバターから削除してください。", "檢測到 Light Limit Changer！ VRLight 與 Light Limit Changer 不相容。請在建置前從 Avatar 中移除 Light Limit Changer。", "检测到 Light Limit Changer！ VRLight 与 Light Limit Changer 不兼容。请在构建前从 Avatar 中移除 Light Limit Changer。", "Light Limit Changer가 감지되었습니다! VRLight는 Light Limit Changer와 호환되지 않습니다. 빌드하기 전에 아바타에서 Light Limit Changer를 제거해 주세요." } },
+
             ///////////////////////////////////////////////////////
             // 情報　info
             {

@@ -15,6 +15,7 @@ namespace pm.booth.appwizz.vrlight
         public static void RunningPasses(Sequence sequence)
         {
             sequence
+                .Run(CheckConflictPass.Instance).Then
                 .Run(CollectTargetRenderers).Then
                 .Run(CloningMaterials).Then
                 .Run(NormalizeMaterials).Then

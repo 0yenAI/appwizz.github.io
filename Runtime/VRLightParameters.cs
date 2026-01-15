@@ -14,7 +14,7 @@ namespace pm.booth.appwizz.vrlight
         public float DefaultLightValue = 0.5f;
 
         [Range(0, 1)]
-        public float DefaultMinLightValue = 0.0f;
+        public float DefaultMinLightValue = 0.1f;
 
         [Range(0, 1)]
         public float DefaultMaxLightValue = 1.0f;
@@ -82,7 +82,7 @@ namespace pm.booth.appwizz.vrlight
         public float DefaultMonochromeAdditiveLightingValue = 0.0f;
         
         [Range(0,1)]
-        public float InitialUnlitControlValue = 0.0f;
+        public float InitialUnlitControlValue = 0.5f;
 
         [Range(0,1)]
         public float InitialShadowEnvControlValue = 0.5f;
@@ -118,7 +118,7 @@ namespace pm.booth.appwizz.vrlight
         public float InitialShadowBlurControlValue = 0.5f;
 
         [Range(0,1)]
-        public float InitialMainColorCorrectionControlValue = 0.5f;
+        public float InitialMainColorCorrectionControlValue = 0.9f;
         
         public bool IsSeparateLightControl = false;
 
